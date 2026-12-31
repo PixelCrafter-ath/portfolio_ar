@@ -144,7 +144,9 @@ export function initAchievementsShowcase({
       const img = document.createElement('img');
       img.src = item.src;
       img.alt = item.alt || item.title;
-      img.loading = variant === 'featured' ? 'eager' : 'lazy';
+      img.width = variant === 'featured' ? 800 : 640;
+      img.height = variant === 'featured' ? 500 : 480;
+      img.loading = 'lazy';
       img.decoding = 'async';
       if (item.pos) img.style.objectPosition = item.pos;
       if (item.fit === 'contain') {

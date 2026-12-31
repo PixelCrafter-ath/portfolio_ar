@@ -309,7 +309,7 @@ function initAgentControlBar(manager) {
       setStatusLabel('AGENTS OFF', 'OFF');
       setToggleLabel('AGENTS OFF', 'OFF');
       toggleBtn.setAttribute('aria-pressed', 'false');
-      toggleBtn.setAttribute('aria-label', 'Turn simulated agents on');
+      toggleBtn.setAttribute('aria-label', 'Agents off — turn simulated agents on');
       pauseBtn.disabled = true;
       pauseBtn.setAttribute('aria-pressed', 'false');
       pauseText.textContent = 'PAUSE';
@@ -318,7 +318,7 @@ function initAgentControlBar(manager) {
       setStatusLabel(`${activeCount} AGENTS PAUSED`, `${activeCount} PAUSED`);
       setToggleLabel('AGENTS ON', 'ON');
       toggleBtn.setAttribute('aria-pressed', 'true');
-      toggleBtn.setAttribute('aria-label', 'Turn simulated agents off');
+      toggleBtn.setAttribute('aria-label', 'Agents on — turn simulated agents off');
       pauseBtn.disabled = false;
       pauseBtn.setAttribute('aria-pressed', 'true');
       pauseBtn.setAttribute('aria-label', 'Resume simulated agents');
@@ -328,7 +328,7 @@ function initAgentControlBar(manager) {
       setStatusLabel(`${activeCount} AGENTS LIVE`, `${activeCount} LIVE`);
       setToggleLabel('AGENTS ON', 'ON');
       toggleBtn.setAttribute('aria-pressed', 'true');
-      toggleBtn.setAttribute('aria-label', 'Turn simulated agents off');
+      toggleBtn.setAttribute('aria-label', 'Agents on — turn simulated agents off');
       pauseBtn.disabled = false;
       pauseBtn.setAttribute('aria-pressed', 'false');
       pauseBtn.setAttribute('aria-label', 'Pause simulated agents');

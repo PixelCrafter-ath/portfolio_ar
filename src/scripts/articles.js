@@ -261,6 +261,8 @@ export function initEngineeringNotes(allArticles = [], { includeDrafts = false, 
         const img = document.createElement('img');
         img.src = article.coverImage;
         img.alt = `${article.title} cover`;
+        img.width = 625;
+        img.height = 209;
         img.loading = 'lazy';
         img.decoding = 'async';
         if (article.coverFit === 'contain') img.className = 'is-contain';
@@ -403,6 +405,8 @@ export function initStudyNotes(notes = []) {
       const img = document.createElement('img');
       img.src = note.coverImage;
       img.alt = note.coverAlt || `${note.title} preview`;
+      img.width = 760;
+      img.height = 600;
       img.loading = 'lazy';
       img.decoding = 'async';
       coverWrap.appendChild(img);

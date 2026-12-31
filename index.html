@@ -10,6 +10,7 @@
     />
     <meta name="author" content="Atharva Randive" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://atharva-randive.vercel.app/" />
     <title>Atharva Randive — Backend Developer &amp; Software Engineer</title>
 
     <!-- Custom AR. Monogram Favicon -->
@@ -17,13 +18,14 @@
 
     <!-- Open Graph / Social Sharing Metadata -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://atharva-randive.vercel.app/" />
     <meta property="og:site_name" content="Atharva Randive Portfolio" />
     <meta property="og:title" content="Atharva Randive — Backend Developer &amp; Software Engineer" />
     <meta
       property="og:description"
       content="Backend Developer &amp; Software Engineer from Kolhapur, India. 7x Hackathon Winner building resilient APIs, backend systems, and intelligent software."
     />
-    <meta property="og:image" content="/images/og-preview.jpg" />
+    <meta property="og:image" content="https://atharva-randive.vercel.app/images/og-preview.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -39,7 +41,7 @@
       name="twitter:description"
       content="Backend Developer &amp; Software Engineer from Kolhapur, India. 7x Hackathon Winner building backend systems, APIs, and intelligent software."
     />
-    <meta name="twitter:image" content="/images/og-preview.jpg" />
+    <meta name="twitter:image" content="https://atharva-randive.vercel.app/images/og-preview.jpg" />
 
     <!-- Structured Data (Verified Identity Only) -->
     <script type="application/ld+json">
@@ -47,6 +49,8 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Atharva Randive",
+        "url": "https://atharva-randive.vercel.app/",
+        "image": "https://atharva-randive.vercel.app/images/atharva-profile.webp",
         "jobTitle": "Backend Developer & Software Engineer",
         "email": "mailto:atharvarandive28@gmail.com",
         "telephone": "+91 9579260830",
@@ -62,7 +66,8 @@
         },
         "sameAs": [
           "https://github.com/PixelCrafter-ath",
-          "https://www.linkedin.com/in/atharva-randive-b2606032b/"
+          "https://www.linkedin.com/in/atharva-randive-b2606032b/",
+          "https://leetcode.com/u/theclick_ar/"
         ]
       }
     </script>
@@ -77,13 +82,21 @@
       }
     </script>
 
-    <!-- Editorial Typography: Anton (Display), Barlow Condensed (Headings), Inter (Body), JetBrains Mono (Micro), Caveat (Handwritten annotations only) -->
+    <!-- Non-blocking Editorial Typography: Anton, Barlow Condensed, Inter, JetBrains Mono, Caveat -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -92,7 +105,7 @@
     <!-- Compact Floating Top-Center Navigation -->
     <header class="site-header">
       <div class="site-header__bar" data-agent-target="navigation">
-        <a class="site-brand" href="#hero" aria-label="Atharva Randive home">
+        <a class="site-brand" href="#hero" aria-label="AR. Atharva Randive home">
           <span data-bind="identity.monogram">AR.</span>
         </a>
 
@@ -129,8 +142,8 @@
                 class="hero__portrait-img"
                 src="/images/atharva.png"
                 alt="Monochrome portrait of Atharva Randive, Backend Developer and Software Engineer"
-                width="814"
-                height="1066"
+                width="680"
+                height="891"
                 loading="eager"
                 decoding="sync"
                 fetchpriority="high"
@@ -279,7 +292,6 @@
               type="button"
               aria-expanded="false"
               aria-controls="agent-activity-panel"
-              aria-label="Toggle simulated agent activity list"
             >
               <span class="agent-control__dot" aria-hidden="true"></span>
               <span id="agent-status-text">
@@ -302,7 +314,6 @@
               class="agent-control__toggle"
               type="button"
               aria-pressed="true"
-              aria-label="Turn simulated agents off"
             >
               <i data-lucide="bot" width="13" height="13" aria-hidden="true"></i>
               <span id="agent-toggle-text">
@@ -533,7 +544,7 @@
               type="button"
               id="view-all-achievements-btn"
               class="ach23__top-link"
-              aria-label="Open full achievements photo viewer"
+              aria-label="View all achievements photo viewer"
             >
               <span>View all achievements</span>
               <i data-lucide="arrow-up-right" width="15" height="15" aria-hidden="true"></i>

@@ -111,6 +111,8 @@ function buildCardMedia(project, cleanups) {
     img.className = project.imageFit === 'contain' ? 'pcard__img is-contain' : 'pcard__img';
     img.src = project.image;
     img.alt = project.imageAlt || `${project.title} preview`;
+    img.width = 1280;
+    img.height = 720;
     img.loading = 'lazy';
     img.decoding = 'async';
     wrap.appendChild(img);
@@ -123,6 +125,8 @@ function buildCardMedia(project, cleanups) {
       hoverLayer.className = 'pcard__img-hover';
       hoverLayer.src = project.hoverImage;
       hoverLayer.alt = project.hoverImageAlt || `${project.title} architecture diagram`;
+      hoverLayer.width = 1280;
+      hoverLayer.height = 960;
       hoverLayer.loading = 'lazy';
       hoverLayer.decoding = 'async';
 
@@ -185,6 +189,8 @@ function buildCardMedia(project, cleanups) {
     logo.className = 'pcard-plate__logo';
     logo.src = project.logo;
     logo.alt = `${project.title} emblem logo`;
+    logo.width = 625;
+    logo.height = 209;
     logo.loading = 'lazy';
     logo.decoding = 'async';
     center.appendChild(logo);
