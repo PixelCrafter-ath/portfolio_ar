@@ -899,7 +899,11 @@ function bootstrap() {
 
   const queueIconsAndScrollRefresh = (needsScrollRefresh = true) => {
     clearTimeout(refreshIconsTimer);
-    refreshIconsTimer = setTimeout(() => createIcons({ icons: ALL_ICONS }), 16);
+    refreshIconsTimer = setTimeout(() => {
+      if (document.querySelector('[data-lucide]')) {
+        createIcons({ icons: ALL_ICONS });
+      }
+    }, 16);
     if (needsScrollRefresh && mounted.size === sectionOrder.length) {
       clearTimeout(scrollRefreshTimer);
       scrollRefreshTimer = setTimeout(() => {
@@ -1012,9 +1016,25 @@ function bootstrap() {
     window.__PORTFOLIO_AGENTS__ = agentController.manager;
   };
 
-  requestAnimationFrame(() => {
-    agentsTimer = window.setTimeout(bootAgents, isMobile ? 550 : 60);
-  });
+  if (isMobile) {
+    // On mobile, start the 4 hero agents cleanly after the brief entrance settles
+    // (or on first touch/scroll) to avoid competing with initial paint/TBT.
+    const scheduleMobileAgents = () => {
+      window.removeEventListener('scroll', scheduleMobileAgents);
+      window.removeEventListener('pointerdown', scheduleMobileAgents);
+      clearTimeout(agentsTimer);
+      agentsTimer = window.setTimeout(() => {
+        scheduleIdle(bootAgents, 200);
+      }, 50);
+    };
+    window.addEventListener('scroll', scheduleMobileAgents, { passive: true, once: true });
+    window.addEventListener('pointerdown', scheduleMobileAgents, { passive: true, once: true });
+    agentsTimer = window.setTimeout(() => scheduleIdle(bootAgents, 400), 1600);
+  } else {
+    requestAnimationFrame(() => {
+      agentsTimer = window.setTimeout(bootAgents, 60);
+    });
+  }
 
   // --- 3. PROGRESSIVE BELOW-THE-FOLD INITIALIZATION ---
   // Immediately flush if arriving directly via hash link (#projects, #contact, etc.)
@@ -1039,16 +1059,19 @@ function bootstrap() {
       }
     }
 
-    // Also flush one section per idle slice so anchor jumps & crawlers see everything smoothly
-    let queueIdx = 0;
-    const pumpNext = () => {
-      if (queueIdx >= sectionOrder.length) return;
-      mountSection(sectionOrder[queueIdx++]);
-      if (queueIdx < sectionOrder.length) {
-        scheduleIdle(pumpNext, isMobile ? 260 : 80);
-      }
-    };
-    window.setTimeout(() => scheduleIdle(pumpNext, isMobile ? 260 : 80), isMobile ? 900 : 180);
+    // On desktop, also flush one section per idle slice for seamless anchor jumps.
+    // On mobile, IntersectionObserver mounts each section cleanly before scrolling into view.
+    if (!isMobile) {
+      let queueIdx = 0;
+      const pumpNext = () => {
+        if (queueIdx >= sectionOrder.length) return;
+        mountSection(sectionOrder[queueIdx++]);
+        if (queueIdx < sectionOrder.length) {
+          scheduleIdle(pumpNext, 80);
+        }
+      };
+      window.setTimeout(() => scheduleIdle(pumpNext, 80), 180);
+    }
   }
 
   // Ensure nav anchor clicks instantly mount target section before smooth scrolling
