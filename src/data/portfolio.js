@@ -600,7 +600,9 @@ export const portfolioData = {
         'Automated analysis and reporting',
       ],
       stack: ['Python', 'Flask', 'React', 'OpenCV', 'NumPy', 'SQLite'],
-      repoUrl: 'https://github.com/PixelCrafter-ath/NODIQ-X-FINAL-DONE-',
+      repoUrl: '',
+      isPrivateRepo: true,
+      caseStudyButtonLabel: 'View Case Study',
       liveUrl: '',
       logo: '/projects/nodiq-x-logo.webp',
       image: '/projects/nodiq-x.webp',
@@ -610,26 +612,55 @@ export const portfolioData = {
       hoverLabel: 'Tech Stack',
       caseStudy: {
         overview:
-          'NODIQ-X brings automated computer vision analysis to metallurgical inspection workflows, replacing manual visual estimation with repeatable image processing and structured reporting.',
+          'NODIQ-X is an industrial computer vision platform for analysing ductile cast iron microstructures. It streamlines slide capture, automated standards-aligned evaluation, and structured reporting inside a unified web interface.',
         problem:
-          'Evaluating ductile cast iron nodularity manually from microscope slides takes significant operator time and can vary across reviewers when applying ISO 945-4 and JIS G 5502 guidelines.',
+          'Manual evaluation of ductile cast iron nodularity from microscope slides is time-consuming and subject to reviewer variation when interpreting ISO 945-4 and JIS G 5502 reference charts across inspection batches.',
         contribution:
-          'Designed and implemented the backend analysis pipeline in Python/Flask, OpenCV + NumPy feature calculations, SQLite persistence, and microscope capture integration feeding the React frontend.',
+          'Designed and developed the Python/Flask backend service layer, high-level computer vision processing workflow using OpenCV and NumPy, SQLite inspection record storage, microscope capture integration, and APIs connected to the React frontend.',
+        techStackSummary:
+          'React & Vite web interface · Python & Flask REST API backend · OpenCV & NumPy image-processing engine · Local Python microscope capture agent · SQLite record storage & automated PDF reporting.',
         architecture: [
-          'Live capture ingestion from industrial microscope hardware into the Flask backend',
-          'OpenCV and NumPy preprocessing pipeline for segmentation and graphite shape measurement',
-          'Rule-based ISO 945-4 and JIS G 5502 nodularity calculation module',
-          'SQLite storage for inspection records and automated report generation served to React UI',
+          'Capture layer: local industrial microscope camera feed bridged via a dedicated Python capture service',
+          'Backend API layer: Python & Flask service coordinating analysis jobs, validation, and inspection persistence',
+          'Vision engine: modular OpenCV and NumPy processing stages producing structured microstructure metrics',
+          'Presentation & reporting: React dashboard with interactive result review, SQLite storage, and downloadable inspection reports',
+        ],
+        microscopeIntegration:
+          'An industrial microscope camera connects through a lightweight local capture agent that forwards frames directly to the web application workflow, eliminating manual SD-card or USB file transfers between inspections.',
+        imageWorkflow: [
+          'Frame acquisition from live industrial microscope capture or approved slide upload',
+          'Standardized image preparation and contrast balancing for consistent inspection quality',
+          'Automated feature segmentation and graphite shape measurement using OpenCV & NumPy',
+          'Standards-based evaluation aligned with ISO 945-4 and JIS G 5502 guidelines',
+          'Structured result persistence in SQLite and automated inspection report generation',
         ],
         challenges:
-          'Balancing image-processing consistency across varying slide illumination and contrast while keeping live microscope capture and report generation straightforward to operate.',
+          'Maintaining repeatable inspection behavior across varying slide illumination and contrast conditions while keeping live microscope capture and report export straightforward for operators.',
         solution:
-          'Structured the pipeline into modular OpenCV preprocessing, deterministic standards-calculation steps, and local SQLite persistence so each inspection produces traceable output.',
+          'Separated frame capture, image processing, standards calculation, and SQLite persistence into modular stages so each inspection remains traceable, reviewable, and consistent without exposing internal logic inside the UI.',
         results: [
-          'Completed end-to-end build published on GitHub (NODIQ-X-FINAL-DONE-)',
-          'Implements ISO 945-4 and JIS G 5502 calculation logic in the analysis workflow',
-          'Supports live industrial microscope capture and automated report export',
+          'Completed end-to-end functional build spanning capture, analysis, storage, and reporting',
+          'Verified live industrial microscope capture workflow alongside web-based result review',
+          'Verified ISO 945-4 and JIS G 5502 calculation pipeline and structured inspection report export',
         ],
+        screenshots: [
+          {
+            src: '/projects/nodiq-x.webp',
+            alt: 'NODIQ-X AI-Powered Metallography Analysis web interface',
+            caption: 'NODIQ-X Web Interface — Metallography Analysis',
+            width: 1280,
+            height: 720,
+          },
+          {
+            src: '/projects/nodiq-x-stack.webp',
+            alt: 'NODIQ-X high-level integrated technology stack diagram',
+            caption: 'High-Level System Architecture & Tech Stack',
+            width: 1280,
+            height: 960,
+          },
+        ],
+        privateNote:
+          'Source code is maintained privately. A technical walkthrough is available upon request.',
       },
     },
     {

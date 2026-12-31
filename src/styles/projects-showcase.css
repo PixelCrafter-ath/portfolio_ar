@@ -455,6 +455,101 @@
   transform: rotate(90deg);
 }
 
+/* Non-clickable Private Repository status pill (lock icon + label) */
+.portfolio-middle .paction--private {
+  border-style: dashed;
+  border-color: rgba(173, 160, 141, 0.36);
+  background-color: rgba(148, 129, 102, 0.08);
+  color: #ada08d;
+  cursor: default;
+}
+
+.portfolio-middle .paction--private:hover {
+  border-color: rgba(173, 160, 141, 0.36);
+  background-color: rgba(148, 129, 102, 0.08);
+  color: #ada08d;
+}
+
+.portfolio-middle .paction--private:active {
+  transform: none;
+}
+
+/* Approved Screenshots Grid & Private Walkthrough Note inside Case Study */
+.portfolio-middle .pcase-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.portfolio-middle .pcase-shot {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid #26231e;
+  border-radius: 10px;
+  background-color: #0b0a09;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.portfolio-middle .pcase-shot:hover,
+.portfolio-middle .pcase-shot:focus-visible {
+  border-color: #ada08d;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.portfolio-middle .pcase-shot__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #0b0a09;
+}
+
+.portfolio-middle .pcase-shot__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portfolio-middle .pcase-shot__cap {
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #a8a095;
+  border-top: 1px solid #22201b;
+}
+
+.portfolio-middle .pcase-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid rgba(148, 129, 102, 0.3);
+  border-radius: 10px;
+  background-color: rgba(148, 129, 102, 0.08);
+  font-family: var(--pm-font);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #ada08d;
+}
+
+.portfolio-middle .pcase-note svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .portfolio-middle .pcase-shots {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --- Expandable Inline Case Study Drawer inside each card --- */
 .portfolio-middle .pcard__case {
   display: grid;

@@ -216,7 +216,31 @@ function buildCardMedia(project, cleanups) {
   return wrap;
 }
 
-function buildCaseStudyPanel(project, triggerId, panelId) {
+function createLockSvg() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '13');
+  svg.setAttribute('height', '13');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', '3');
+  rect.setAttribute('y', '11');
+  rect.setAttribute('width', '18');
+  rect.setAttribute('height', '11');
+  rect.setAttribute('rx', '2');
+  rect.setAttribute('ry', '2');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', 'M7 11V7a5 5 0 0 1 10 0v4');
+  svg.append(rect, p);
+  return svg;
+}
+
+function buildCaseStudyPanel(project, triggerId, panelId, cleanups) {
   const cs = project.caseStudy || {};
   const panel = document.createElement('div');
   panel.id = panelId;
@@ -264,12 +288,91 @@ function buildCaseStudyPanel(project, triggerId, panelId) {
   };
 
   addText('Overview', cs.overview || project.description, true);
-  addText('Problem Statement', cs.problem);
-  addText('My Contribution', cs.contribution);
-  addList('Technical Architecture', cs.architecture || project.highlights, true);
-  addText('Challenges Faced', cs.challenges);
-  addText('Solution', cs.solution);
-  addList('Verified Results', cs.results, true);
+  addText('Industrial Problem Statement', cs.problem);
+  addText('My Contributions', cs.contribution);
+  addText('Technology Stack', cs.techStackSummary, true);
+  addList('High-Level System Architecture', cs.architecture || project.highlights, true);
+  addText('Microscope Integration', cs.microscopeIntegration, true);
+  addList('Image Processing Workflow', cs.imageWorkflow, true);
+  addText('Technical Challenges', cs.challenges);
+  addText('Solution Approach', cs.solution);
+  addList('Verified Testing Results', cs.results, true);
+
+  // Approved public screenshots (click to enlarge in shared fullscreen viewer)
+  if (Array.isArray(cs.screenshots) && cs.screenshots.length > 0) {
+    const shotsBlock = document.createElement('div');
+    shotsBlock.className = 'pcase-block pcase-block--full';
+    const lbl = document.createElement('span');
+    lbl.className = 'pcase-label';
+    lbl.textContent = 'Approved Project Screenshots';
+    const grid = document.createElement('div');
+    grid.className = 'pcase-shots';
+
+    for (const shot of cs.screenshots) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pcase-shot';
+      btn.setAttribute('aria-label', `Enlarge screenshot: ${shot.caption || shot.alt}`);
+
+      const frame = document.createElement('span');
+      frame.className = 'pcase-shot__frame';
+      const im = document.createElement('img');
+      im.src = shot.src;
+      im.alt = shot.alt || shot.caption || project.title;
+      im.width = shot.width || 1280;
+      im.height = shot.height || 720;
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      if (shot.src.includes('stack')) {
+        im.style.objectFit = 'contain';
+        frame.style.backgroundColor = '#f7fafc';
+        im.style.padding = '6px';
+      } else {
+        im.style.objectFit = 'contain';
+        frame.style.backgroundColor = '#0b0a09';
+      }
+      frame.appendChild(im);
+
+      const cap = document.createElement('span');
+      cap.className = 'pcase-shot__cap';
+      cap.textContent = shot.caption || '';
+      btn.append(frame, cap);
+
+      const onOpenShot = () => {
+        const lightbox = document.getElementById('gallery-lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbTitle = document.getElementById('lightbox-title');
+        const lbCaption = document.getElementById('lightbox-caption');
+        const lbPrev = document.getElementById('lightbox-prev');
+        const lbNext = document.getElementById('lightbox-next');
+        const lbClose = document.getElementById('lightbox-close');
+        if (!lightbox || !lbImg) return;
+        lbImg.src = shot.src;
+        lbImg.alt = shot.alt || project.title;
+        if (lbTitle) lbTitle.textContent = project.title;
+        if (lbCaption) lbCaption.textContent = shot.caption || '';
+        if (lbPrev) lbPrev.hidden = true;
+        if (lbNext) lbNext.hidden = true;
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lbClose?.focus();
+      };
+      btn.addEventListener('click', onOpenShot);
+      cleanups.push(() => btn.removeEventListener('click', onOpenShot));
+      grid.appendChild(btn);
+    }
+
+    shotsBlock.append(lbl, grid);
+    body.appendChild(shotsBlock);
+  }
+
+  // Private repository note (only rendered when specified)
+  if (cs.privateNote) {
+    const note = document.createElement('p');
+    note.className = 'pcase-note pcase-block--full';
+    note.append(createLockSvg(), document.createTextNode(cs.privateNote));
+    body.appendChild(note);
+  }
 
   inner.appendChild(body);
   panel.appendChild(inner);
@@ -398,7 +501,12 @@ export function initProjectShowcase(projects = [], { initialVisible = 4 } = {}) 
     const rightActions = document.createElement('div');
     rightActions.className = 'pcard__actions-right';
 
-    if (project.repoUrl) {
+    if (project.isPrivateRepo) {
+      const priv = document.createElement('span');
+      priv.className = 'paction paction--private';
+      priv.append(createLockSvg(), document.createTextNode('Private Repository'));
+      rightActions.appendChild(priv);
+    } else if (project.repoUrl) {
       const ghLink = document.createElement('a');
       ghLink.className = 'paction';
       ghLink.href = project.repoUrl;
@@ -421,7 +529,7 @@ export function initProjectShowcase(projects = [], { initialVisible = 4 } = {}) 
     caseBtn.setAttribute('aria-expanded', 'false');
     caseBtn.setAttribute('aria-controls', panelId);
     caseBtn.append(
-      document.createTextNode('Case Study'),
+      document.createTextNode(project.caseStudyButtonLabel || 'Case Study'),
       createLucideNode('arrow-up-right', 'paction__diag')
     );
     rightActions.appendChild(caseBtn);
@@ -431,7 +539,7 @@ export function initProjectShowcase(projects = [], { initialVisible = 4 } = {}) 
     main.appendChild(content);
 
     // Inline expandable case study panel
-    const casePanel = buildCaseStudyPanel(project, triggerId, panelId);
+    const casePanel = buildCaseStudyPanel(project, triggerId, panelId, cleanups);
 
     const onToggleCase = () => {
       const willOpen = !card.classList.contains('is-expanded');
