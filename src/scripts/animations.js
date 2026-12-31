@@ -253,6 +253,44 @@ export function createHeroOpeningTimeline({ onPhase, onComplete } = {}) {
   const statsWrap = hero.querySelector('.hero__stats');
   const statItems = Array.from(hero.querySelectorAll('.hero__stat'));
 
+  const isMobile = window.innerWidth <= 768;
+
+  // On mobile: prioritize immediate LCP visibility (zero hidden opacity:0 gates)
+  // while keeping a crisp, smooth transform-only entrance (~0.55s).
+  if (isMobile) {
+    document.documentElement.classList.remove('anim-pending');
+    const tlMobile = gsap.timeline({
+      defaults: { ease: 'power3.out' },
+      onComplete: () => {
+        gsap.set(
+          [portraitImg, greeting, titleLines, description, cta, navBar, statItems].flat().filter(Boolean),
+          { clearProps: 'transform' }
+        );
+        emitPhase(OPENING_LABELS.READY, onPhase, tlMobile);
+        onComplete?.(tlMobile);
+      },
+    });
+    tlMobile.addLabel(OPENING_LABELS.BOOT, 0);
+    if (portraitImg) {
+      tlMobile.fromTo(portraitImg, { scale: 1.03 }, { scale: 1, duration: 0.52, ease: 'expo.out' }, 0);
+    }
+    if (titleLines.length) {
+      tlMobile.fromTo(titleLines, { y: 12 }, { y: 0, duration: 0.44, stagger: 0.05, ease: 'expo.out' }, 0);
+    }
+    if (description) {
+      tlMobile.fromTo(description, { y: 8 }, { y: 0, duration: 0.4, ease: 'power2.out' }, 0.04);
+    }
+    if (cta) {
+      tlMobile.fromTo(cta, { y: 8 }, { y: 0, duration: 0.4, ease: 'power2.out' }, 0.08);
+    }
+    if (navBar) {
+      tlMobile.fromTo(navBar, { y: -10 }, { y: 0, duration: 0.4, ease: 'power2.out' }, 0);
+    }
+    tlMobile.addLabel(OPENING_LABELS.READY, 0.55);
+    return tlMobile;
+  }
+
+  // Desktop: preserve full 0.0s -> 2.6s cinematic assembly timeline unchanged
   // Prepare DOM wrappers for clean clip-mask reveals
   const letters = splitWordIntoMaskedLetters(backdropWord);
   const [greetingInner] = wrapLinesForReveal([greeting]);

@@ -822,114 +822,258 @@ function initFooter() {
 }
 
 function bootstrap() {
+  const isMobile = window.innerWidth <= 768;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  const scheduleIdle = (fn, delay = 120) => {
+    if ('requestIdleCallback' in window) {
+      return window.requestIdleCallback(fn, { timeout: Math.max(delay, 250) });
+    }
+    return window.setTimeout(fn, delay);
+  };
+
+  const ALL_ICONS = {
+    ArrowUpRight,
+    ArrowUp,
+    Globe,
+    Bot,
+    Pause,
+    Play,
+    X,
+    ChevronUp,
+    ChevronDown,
+    ChevronLeft,
+    ChevronRight,
+    Calendar,
+    MapPin,
+    Code2,
+    GraduationCap,
+    Maximize2,
+    Trophy,
+    Briefcase,
+    Copy,
+    Check,
+  };
+
+  // --- 1. CRITICAL HERO PATH (minimal synchronous work for fast FCP/LCP/TBT) ---
   hydrateDataBindings(portfolioData);
   renderHeroStats(portfolioData.heroStats);
   bindHeroPortrait(portfolioData.identity);
-  renderAboutContent(portfolioData);
-  const journeyController = initEngineeringJourney(portfolioData.journey);
-  const galleryController = initAchievementsShowcase({
-    gallery: portfolioData.gallery,
-    achievementList: portfolioData.achievementList,
-    certifications: portfolioData.certifications,
-  });
-  const skillsController = initTechOrbit(portfolioData.techEcosystem);
+  createIcons({ icons: { ArrowUpRight, Bot, Pause, Play, ChevronUp } });
 
-  // Phase 21 — Horizontal 40/60 project showcase cards + inline expandable case studies
-  const projectsController = initProjectShowcase(portfolioData.projects, { initialVisible: 4 });
+  let agentController = null;
+  let controlBar = null;
+  let pendingPhase = null;
 
-  // Phase 24 — Engineering Notes & Curated Study Notes Library
-  const notesController = initEngineeringNotes(engineeringArticles, {
-    includeDrafts: false,
-    onOpenChange: (isOpen) => {
-      if (isOpen) getLenis()?.stop?.();
-      else getLenis()?.start?.();
-    },
-  });
-  const studyNotesController = initStudyNotes(studyNotes);
-
-  renderContactSection(portfolioData.contact, portfolioData.identity);
-  const footerController = initFooter();
-
-  createIcons({
-    icons: {
-      ArrowUpRight,
-      ArrowUp,
-      Globe,
-      Bot,
-      Pause,
-      Play,
-      X,
-      ChevronUp,
-      ChevronDown,
-      ChevronLeft,
-      ChevronRight,
-      Calendar,
-      MapPin,
-      Code2,
-      GraduationCap,
-      Maximize2,
-      Trophy,
-      Briefcase,
-      Copy,
-      Check,
-    },
-  });
-
-  // Prepare hero-contained agent layer & control bar
-  const agentController = initAgents(portfolioData.agents, {
-    techLabels: portfolioData.techLabels,
-    maxActiveEffects: 3,
-    host: document.getElementById('hero'),
-    dock: document.getElementById('agent-dock'),
-  });
-
-  // Floating Agent Control Bar & live activity panel
-  const controlBar = initAgentControlBar(agentController.manager);
-
-  // Smooth desktop scrolling via Lenis + GSAP ScrollTrigger shared loop
   const navController = initNavigation();
   const scrollController = initScroll({
     enabled: true,
     onScroll: () => {
-      agentController.manager?.syncScroll();
+      agentController?.manager?.syncScroll();
       navController.update();
     },
   });
-  initCounters(portfolioData.metrics);
 
-  // Run cinematic hero opening sequence & forward timeline phase labels to agents
   const motion = initAnimations({
     onPhase: (label) => {
-      agentController.setPhase(label);
-      if (label === 'ready') controlBar?.syncUI();
+      if (agentController) {
+        agentController.setPhase(label);
+        if (label === 'ready') controlBar?.syncUI();
+      } else {
+        pendingPhase = label;
+      }
     },
   });
 
-  // Scroll-triggered reveals, hero parallax, separator lines, and progress bar
-  const aboutCtx = initAboutReveals();
-  const scrollCtx = initScrollChoreography();
+  // Track mounted section controllers for clean teardown
+  const cleanups = [];
+  let scrollCtx = null;
+  let aboutCtx = null;
+  let refreshIconsTimer = null;
+  let scrollRefreshTimer = null;
+  let agentsTimer = null;
+  let sectionObserver = null;
 
-  // Tactile magnetic pull on Primary & Secondary buttons + circular Contact button (fine pointers only)
-  const magneticController = initMagneticButtons('[data-magnetic]', { maxOffset: 7 });
-  const orbitMagnetic = initMagneticButtons('#orbit-cta-wrap', { maxOffset: 18 });
+  // Move sectionOrder above queueIconsAndScrollRefresh reference
+  const sectionOrder = ['about', 'journey', 'achievements', 'skills', 'projects', 'notes', 'contact'];
 
-  // Clean up listeners, timers, Lenis, and GSAP contexts on teardown
+  const queueIconsAndScrollRefresh = (needsScrollRefresh = true) => {
+    clearTimeout(refreshIconsTimer);
+    refreshIconsTimer = setTimeout(() => createIcons({ icons: ALL_ICONS }), 16);
+    if (needsScrollRefresh && mounted.size === sectionOrder.length) {
+      clearTimeout(scrollRefreshTimer);
+      scrollRefreshTimer = setTimeout(() => {
+        if (!scrollCtx) {
+          scrollCtx = initScrollChoreography();
+        }
+      }, 60);
+    }
+  };
+
+  const mounted = new Set();
+  const mountSection = (id) => {
+    if (mounted.has(id)) return;
+    mounted.add(id);
+
+    switch (id) {
+      case 'about': {
+        renderAboutContent(portfolioData);
+        initCounters(portfolioData.metrics);
+        aboutCtx = initAboutReveals();
+        queueIconsAndScrollRefresh(true);
+        break;
+      }
+      case 'journey': {
+        const journeyController = initEngineeringJourney(portfolioData.journey);
+        cleanups.push(() => journeyController?.destroy());
+        queueIconsAndScrollRefresh(true);
+        break;
+      }
+      case 'achievements': {
+        const galleryController = initAchievementsShowcase({
+          gallery: portfolioData.gallery,
+          achievementList: portfolioData.achievementList,
+          certifications: portfolioData.certifications,
+        });
+        cleanups.push(() => galleryController?.destroy());
+        queueIconsAndScrollRefresh(true);
+        break;
+      }
+      case 'skills': {
+        const skillsController = initTechOrbit(portfolioData.techEcosystem);
+        cleanups.push(() => skillsController?.destroy());
+        queueIconsAndScrollRefresh(true);
+        break;
+      }
+      case 'projects': {
+        const projectsController = initProjectShowcase(portfolioData.projects, { initialVisible: 4 });
+        cleanups.push(() => projectsController?.destroy());
+        queueIconsAndScrollRefresh(true);
+        break;
+      }
+      case 'notes': {
+        const notesController = initEngineeringNotes(engineeringArticles, {
+          includeDrafts: false,
+          onOpenChange: (isOpen) => {
+            if (isOpen) getLenis()?.stop?.();
+            else getLenis()?.start?.();
+          },
+        });
+        const studyNotesController = initStudyNotes(studyNotes);
+        window.__PORTFOLIO_NOTES__ = notesController;
+        cleanups.push(() => {
+          notesController?.destroy();
+          studyNotesController?.destroy();
+        });
+        queueIconsAndScrollRefresh(true);
+        break;
+      }
+      case 'contact': {
+        renderContactSection(portfolioData.contact, portfolioData.identity);
+        const footerController = initFooter();
+        cleanups.push(() => footerController?.destroy());
+        if (isFinePointer) {
+          const magneticController = initMagneticButtons('[data-magnetic]', { maxOffset: 7 });
+          const orbitMagnetic = initMagneticButtons('#orbit-cta-wrap', { maxOffset: 18 });
+          cleanups.push(() => {
+            magneticController?.destroy();
+            orbitMagnetic?.destroy();
+          });
+        }
+        queueIconsAndScrollRefresh(true);
+        break;
+      }
+      default:
+        break;
+    }
+  };
+
+  const mountAllNow = () => {
+    sectionOrder.forEach(mountSection);
+    sectionObserver?.disconnect();
+  };
+
+  // --- 2. DEFERRED HERO AI AGENTS (after critical hero paint) ---
+  // Keeps all 12 agents on desktop and 4 agents on mobile.
+  const bootAgents = () => {
+    if (agentController) return;
+    agentController = initAgents(portfolioData.agents, {
+      techLabels: portfolioData.techLabels,
+      maxActiveEffects: 3,
+      host: document.getElementById('hero'),
+      dock: document.getElementById('agent-dock'),
+    });
+    controlBar = initAgentControlBar(agentController.manager);
+    if (pendingPhase) {
+      agentController.setPhase(pendingPhase);
+      if (pendingPhase === 'ready') controlBar?.syncUI();
+      pendingPhase = null;
+    }
+    window.__PORTFOLIO_AGENTS__ = agentController.manager;
+  };
+
+  requestAnimationFrame(() => {
+    agentsTimer = window.setTimeout(bootAgents, isMobile ? 550 : 60);
+  });
+
+  // --- 3. PROGRESSIVE BELOW-THE-FOLD INITIALIZATION ---
+  // Immediately flush if arriving directly via hash link (#projects, #contact, etc.)
+  if (window.location.hash && window.location.hash !== '#hero') {
+    mountAllNow();
+  } else {
+    if ('IntersectionObserver' in window) {
+      sectionObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && entry.target.id) {
+              mountSection(entry.target.id);
+              sectionObserver.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: '650px 0px' }
+      );
+      for (const id of sectionOrder) {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+      }
+    }
+
+    // Also flush one section per idle slice so anchor jumps & crawlers see everything smoothly
+    let queueIdx = 0;
+    const pumpNext = () => {
+      if (queueIdx >= sectionOrder.length) return;
+      mountSection(sectionOrder[queueIdx++]);
+      if (queueIdx < sectionOrder.length) {
+        scheduleIdle(pumpNext, isMobile ? 260 : 80);
+      }
+    };
+    window.setTimeout(() => scheduleIdle(pumpNext, isMobile ? 260 : 80), isMobile ? 900 : 180);
+  }
+
+  // Ensure nav anchor clicks instantly mount target section before smooth scrolling
+  const onNavPointer = (e) => {
+    const a = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (a && a.getAttribute('href') !== '#hero') {
+      mountAllNow();
+    }
+  };
+  document.addEventListener('click', onNavPointer, { capture: true });
+
+  // Clean up listeners, timers, observers, Lenis, and GSAP contexts on teardown
   window.addEventListener(
     'pagehide',
     () => {
-      footerController?.destroy();
-      galleryController?.destroy();
-      journeyController?.destroy();
-      skillsController?.destroy();
-      projectsController?.destroy();
-      notesController?.destroy();
-      studyNotesController?.destroy();
-      magneticController?.destroy();
-      orbitMagnetic?.destroy();
+      clearTimeout(refreshIconsTimer);
+      clearTimeout(scrollRefreshTimer);
+      clearTimeout(agentsTimer);
+      sectionObserver?.disconnect();
+      document.removeEventListener('click', onNavPointer, { capture: true });
+      cleanups.forEach((fn) => fn());
       controlBar?.destroy();
       navController?.destroy();
       scrollController?.destroy();
-      agentController.manager?.destroy();
+      agentController?.manager?.destroy();
       motion.ctx?.revert();
       aboutCtx?.revert();
       scrollCtx?.revert();
@@ -937,15 +1081,13 @@ function bootstrap() {
     { once: true }
   );
 
-  // Expose lightweight read-only hook for Phase 3/debugging without global pollution
+  // Expose lightweight read-only hooks
   window.__PORTFOLIO_OPENING__ = {
     labels: motion.labels,
     reduced: motion.reduced,
     getTimeline: () => motion.timeline,
   };
-  window.__PORTFOLIO_AGENTS__ = agentController.manager;
   window.__PORTFOLIO_SCROLL__ = scrollController.lenis;
-  window.__PORTFOLIO_NOTES__ = notesController;
 }
 
 if (document.readyState === 'loading') {

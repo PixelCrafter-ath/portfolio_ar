@@ -77,26 +77,18 @@ function bindAnchorLinks() {
  * Refreshes ScrollTrigger measurements once fonts and images finish loading.
  */
 function scheduleScrollTriggerRefresh() {
-  const imagePromises = Array.from(document.images).map((img) =>
-    img.complete
+  const heroImg = document.getElementById('hero-portrait-img');
+  const heroReady =
+    !heroImg || heroImg.complete
       ? Promise.resolve()
       : new Promise((resolve) => {
-          img.addEventListener('load', resolve, { once: true });
-          img.addEventListener('error', resolve, { once: true });
-        })
-  );
+          heroImg.addEventListener('load', resolve, { once: true });
+          heroImg.addEventListener('error', resolve, { once: true });
+        });
 
-  Promise.all([document.fonts?.ready ?? Promise.resolve(), ...imagePromises]).then(() => {
-    ScrollTrigger.refresh();
+  Promise.all([document.fonts?.ready ?? Promise.resolve(), heroReady]).then(() => {
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   });
-
-  window.addEventListener(
-    'load',
-    () => {
-      ScrollTrigger.refresh();
-    },
-    { once: true }
-  );
 }
 
 /**

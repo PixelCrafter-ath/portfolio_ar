@@ -518,3 +518,18 @@ html.anim-pending .hero__stats {
 html.anim-pending .hero__ambient {
   --ambient-intensity: 0;
 }
+
+/* On mobile, keep critical LCP hero layers immediately visible on first paint */
+@media (max-width: 768px) {
+  html.anim-pending .site-header__bar,
+  html.anim-pending .hero__backdrop,
+  html.anim-pending .hero__portrait-stage,
+  html.anim-pending .hero__intro,
+  html.anim-pending .hero__stats {
+    opacity: 1;
+  }
+
+  html.anim-pending .hero__ambient {
+    --ambient-intensity: 1;
+  }
+}
