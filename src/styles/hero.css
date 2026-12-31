@@ -1,0 +1,520 @@
+/* ==========================================================================
+   HERO SECTION — Layered Editorial Poster Composition + Opening Reveal CSS
+   Layer 1: Massive "PORTFOLIO" background display typography
+   Layer 2: Monochrome portrait with red rim light & ambient key glow
+   Layer 3: Left introduction block + Right vertical secondary stats column
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr;
+  align-items: stretch;
+  background-color: var(--color-bg);
+  border-bottom: var(--border-width) solid var(--color-border);
+  overflow: clip;
+}
+
+/* Ambient warm-bronze cinematic studio lighting behind the portrait */
+.hero__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--ambient-intensity, 1);
+  background:
+    radial-gradient(
+      ellipse 38% 52% at 56% 44%,
+      rgba(148, 129, 102, 0.3) 0%,
+      rgba(82, 70, 52, 0.16) 42%,
+      rgba(0, 0, 0, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 28% 40% at 32% 48%,
+      rgba(173, 160, 141, 0.1) 0%,
+      rgba(0, 0, 0, 0) 68%
+    ),
+    radial-gradient(
+      ellipse 55% 36% at 50% 10%,
+      rgba(148, 129, 102, 0.2) 0%,
+      rgba(0, 0, 0, 0) 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0) 32%,
+      rgba(0, 0, 0, 0.65) 86%,
+      var(--color-bg) 100%
+    );
+}
+
+/* Subtle dark edge vignette for poster depth */
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 88% 78% at 50% 45%,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   TEMPORARY TECHNICAL ALIGNMENT GUIDES (Phase 2 opening only, removed at 2.6s)
+   -------------------------------------------------------------------------- */
+.hero-guides {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-guides__v,
+.hero-guides__h {
+  position: absolute;
+  background-color: rgba(200, 200, 200, 0.11);
+}
+
+.hero-guides__v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform-origin: top center;
+}
+
+.hero-guides__v--accent {
+  background-color: rgba(148, 129, 102, 0.35);
+}
+
+.hero-guides__h {
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform-origin: left center;
+}
+
+.hero-guides__tick {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 241, 237, 0.34);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-guides__cross {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+}
+
+.hero-guides__cross::before,
+.hero-guides__cross::after {
+  content: '';
+  position: absolute;
+  background-color: rgba(173, 160, 141, 0.68);
+}
+
+.hero-guides__cross::before {
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.hero-guides__cross::after {
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 1 — Massive "PORTFOLIO" Background Word
+   -------------------------------------------------------------------------- */
+.hero__backdrop {
+  position: absolute;
+  top: clamp(3.3rem, 6.2vh, 4.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 98vw;
+  max-width: 1700px;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__backdrop-word {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 23.6vw, 22rem);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: -0.018em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Fallback gradient before JS splits letters */
+  background: linear-gradient(
+    180deg,
+    #ada08d 0%,
+    #948166 32%,
+    #4e4334 62%,
+    #1b1610 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.96;
+}
+
+.hero__backdrop-word.is-split {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: initial;
+  color: inherit;
+}
+
+.hero__letter-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-top: 0.04em;
+  margin-top: -0.04em;
+  vertical-align: top;
+}
+
+.hero__letter {
+  display: inline-block;
+  will-change: transform, opacity;
+  background: linear-gradient(
+    180deg,
+    #ada08d 0%,
+    #948166 32%,
+    #4e4334 62%,
+    #1b1610 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 2 — Monochrome Portrait with Subtle Red Rim Lighting
+   -------------------------------------------------------------------------- */
+.hero__portrait-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero__portrait-stage {
+  --rim-intensity: 1;
+  position: relative;
+  height: clamp(30rem, 86svh, 52rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  /* Shift slightly right of horizontal center for asymmetric poster balance */
+  transform: translateX(clamp(1rem, 4.2vw, 4.5rem));
+  will-change: clip-path;
+}
+
+/* Soft crimson backlight halo directly behind shoulders & hair */
+.hero__portrait-stage::before {
+  content: '';
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74%;
+  height: 64%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(173, 160, 141, 0.22) 0%,
+    rgba(148, 129, 102, 0.14) 44%,
+    rgba(0, 0, 0, 0) 74%
+  );
+  filter: blur(30px);
+  opacity: var(--rim-intensity, 1);
+  z-index: -1;
+}
+
+.hero__portrait-stage picture {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.hero__portrait-img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity, filter;
+  filter:
+    grayscale(1)
+    contrast(1.12)
+    brightness(0.95)
+    drop-shadow(-3px -1px 6px rgba(173, 160, 141, calc(0.36 * var(--rim-intensity, 1))))
+    drop-shadow(3px -1px 7px rgba(148, 129, 102, calc(0.3 * var(--rim-intensity, 1))))
+    drop-shadow(0px -4px 20px rgba(148, 129, 102, calc(0.22 * var(--rim-intensity, 1))));
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 68%,
+    rgba(0, 0, 0, 0.65) 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 68%,
+    rgba(0, 0, 0, 0.65) 84%,
+    transparent 100%
+  );
+}
+
+/* Bottom black seam fade integrating portrait base seamlessly */
+.hero__portrait-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(6rem, 20svh, 12rem);
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.65) 55%,
+    var(--color-bg) 100%
+  );
+}
+
+/* Temporary fallback placeholder if /images/atharva.png is unavailable */
+.hero__portrait-placeholder {
+  display: none;
+  width: clamp(18rem, 32vw, 28rem);
+  height: 82%;
+  border: 1px dashed var(--color-border-red);
+  background: linear-gradient(180deg, rgba(148, 129, 102, 0.14) 0%, rgba(0, 0, 0, 0.92) 100%);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.hero__portrait-stage.is-placeholder .hero__portrait-img {
+  display: none;
+}
+
+.hero__portrait-stage.is-placeholder .hero__portrait-placeholder {
+  display: flex;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 3 — Foreground Grid: Left Intro + Right Minimal Stats Column
+   -------------------------------------------------------------------------- */
+.hero__content {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) auto;
+  align-items: end;
+  gap: var(--space-6);
+  min-height: 100svh;
+  padding-top: clamp(5rem, 11vh, 7rem);
+  padding-bottom: clamp(2.5rem, 6.5vh, 4.75rem);
+}
+
+/* Overflow-hidden line reveal wrappers injected by animations.js */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+  padding-right: 0.05em;
+  margin-right: -0.05em;
+}
+
+.reveal-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Left Introduction Block */
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.7rem, 1.5vh, 1.1rem);
+  max-width: 34rem;
+}
+
+.hero__greeting {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: -0.25rem;
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(3.35rem, 7.6vw, 7.15rem);
+  font-weight: 400;
+  line-height: 0.87;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.hero__title-line {
+  display: block;
+}
+
+.hero__dot {
+  display: inline-block;
+  color: var(--color-red-bright);
+  transform-origin: bottom center;
+}
+
+.hero__role {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-condensed);
+  font-size: clamp(1.15rem, 1.95vw, 1.85rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  margin-top: clamp(0.1rem, 0.4vh, 0.35rem);
+}
+
+.hero__description {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 0.98vw, 0.96875rem);
+  font-weight: 400;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+  max-width: 39ch;
+  text-wrap: balance;
+  margin-top: clamp(0.15rem, 0.6vh, 0.4rem);
+}
+
+/* Button visual styles live centrally in src/styles/buttons.css (.btn--primary) */
+
+.hero__micro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.15rem;
+  margin-top: clamp(0.3rem, 0.8vh, 0.55rem);
+}
+
+.hero__micro-item {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Mobile spacer hidden on desktop */
+.hero__spacer {
+  display: none;
+  min-height: 1px;
+  pointer-events: none;
+}
+
+/* Central corridor spacer on desktop preserving open space for portrait */
+.hero__middle-gap {
+  min-height: 1px;
+  pointer-events: none;
+}
+
+/* Right Side Minimal Vertical Statistics Column */
+.hero__stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: clamp(1.35rem, 3.2vh, 2.5rem);
+  padding-bottom: clamp(1.25rem, 4.5vh, 3.25rem);
+  text-align: right;
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.hero__stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.6vw, 2.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: #ada08d;
+}
+
+.hero__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  max-width: 14ch;
+}
+
+/* --------------------------------------------------------------------------
+   NO-FOUC OPENING STATE (only active when JS adds html.anim-pending)
+   Removed cleanly the moment GSAP sets explicit start frames.
+   -------------------------------------------------------------------------- */
+html.anim-pending .site-header__bar,
+html.anim-pending .hero__backdrop,
+html.anim-pending .hero__portrait-stage,
+html.anim-pending .hero__intro,
+html.anim-pending .hero__stats {
+  opacity: 0;
+}
+
+html.anim-pending .hero__ambient {
+  --ambient-intensity: 0;
+}

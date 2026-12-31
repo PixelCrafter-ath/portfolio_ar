@@ -1,0 +1,407 @@
+/* ==========================================================================
+   HANDCRAFTED BUTTONS & HUMAN MICRO-INTERACTION DETAILS
+   Three reusable variations:
+     1. .btn--primary   — Solid crimson, dark text, rollover, wipe, press
+     2. .btn--secondary — Hairline border, bottom fill wipe, color invert
+     3. .btn--text      — Animated left-to-right underline + 4px arrow shift
+   ========================================================================== */
+
+/* --- Shared Base --- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
+  transition:
+    color 0.28s var(--ease-editorial),
+    border-color 0.28s var(--ease-editorial),
+    transform 0.16s var(--ease-sharp);
+}
+
+.btn:active {
+  transform: scale(0.97) !important;
+}
+
+.btn__content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Smooth dual-layer text rollover (screen-reader sees label once) */
+.btn__roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.btn__roll > span {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 0.36s var(--ease-editorial);
+}
+
+.btn__roll > span:last-child {
+  transform: translateY(115%);
+}
+
+.btn:hover .btn__roll > span:first-child,
+.btn:focus-visible .btn__roll > span:first-child {
+  transform: translateY(-115%);
+}
+
+.btn:hover .btn__roll > span:last-child,
+.btn:focus-visible .btn__roll > span:last-child {
+  transform: translateY(0%);
+}
+
+/* Directional arrow micro-motion */
+.btn__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.32s var(--ease-editorial);
+}
+
+.btn:hover .btn__arrow--diag,
+.btn:focus-visible .btn__arrow--diag {
+  transform: translate(3px, -3px);
+}
+
+.btn:hover .btn__arrow--up,
+.btn:focus-visible .btn__arrow--up {
+  transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   1. PRIMARY BUTTON — Solid crimson, crisp dark text, slightly rounded
+   -------------------------------------------------------------------------- */
+.btn--primary {
+  padding: 0.88rem 1.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--color-red);
+  background-color: var(--color-red);
+  color: #000000;
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-text);
+  transform: translateY(102%);
+  transition: transform 0.38s var(--ease-editorial);
+}
+
+.btn--primary:hover::before,
+.btn--primary:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  color: #000000;
+  border-color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   2. SECONDARY BUTTON — Transparent, off-white hairline, bottom fill wipe
+   -------------------------------------------------------------------------- */
+.btn--secondary {
+  padding: 0.62rem 1rem;
+  border-radius: 3px;
+  border: 1px solid rgba(200, 200, 200, 0.28);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.btn--secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-text);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.34s var(--ease-editorial);
+}
+
+.btn--secondary:hover::before,
+.btn--secondary:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  color: #000000;
+  border-color: var(--color-text);
+}
+
+.btn--secondary.btn--compact {
+  padding: 0.44rem 0.78rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+}
+
+.btn--secondary.is-copied {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+  color: #000000;
+}
+
+.btn--secondary.is-copied::before {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. TEXT LINK — Animated underline L→R + 4px directional SVG arrow
+   -------------------------------------------------------------------------- */
+.btn--text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.14rem;
+  color: var(--color-text);
+  transition: color 0.24s var(--ease-sharp);
+}
+
+.btn--text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-red-bright);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s var(--ease-editorial);
+}
+
+.btn--text:hover,
+.btn--text:focus-visible {
+  color: var(--color-red-bright);
+}
+
+.btn--text:hover::after,
+.btn--text:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.btn--text .btn__arrow {
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.btn--text:hover .btn__arrow,
+.btn--text:focus-visible .btn__arrow {
+  transform: translate(4px, -1px);
+}
+
+/* --------------------------------------------------------------------------
+   HANDCRAFTED HUMAN DETAILS — Caveat Annotations & Line-Art SVGs
+   -------------------------------------------------------------------------- */
+.font-hand {
+  font-family: 'Caveat', cursive;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* Subtle custom waving hand SVG beside "Hello, I'm" (keeps inline alignment after reveal wrapper) */
+.greeting-row,
+.greeting-row .reveal-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hand-wave {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--color-red-bright);
+  transform-origin: 70% 80%;
+  transition: transform 0.3s ease;
+}
+
+.greeting-row:hover .hand-wave {
+  animation: hand-wave-anim 0.9s ease-in-out 1;
+}
+
+@keyframes hand-wave-anim {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(18deg); }
+  45% { transform: rotate(-10deg); }
+  68% { transform: rotate(14deg); }
+  86% { transform: rotate(-4deg); }
+}
+
+/* Hero CTA row with quiet hand-drawn curved arrow pointing toward work */
+.hero__cta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: clamp(0.5rem, 1.4vh, 1rem);
+}
+
+.hero__cta-row .btn--primary {
+  margin-top: 0;
+}
+
+.hero__hand-arrow {
+  width: 44px;
+  height: 28px;
+  color: rgba(173, 160, 141, 0.65);
+  flex-shrink: 0;
+  pointer-events: none;
+  transform: translateY(3px);
+}
+
+/* Subtle animated availability indicator beside OPEN TO INTERNSHIPS */
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.availability-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #22c55e;
+  flex-shrink: 0;
+}
+
+.availability-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1px solid #22c55e;
+  opacity: 0.55;
+  animation: avail-pulse 2.2s ease-out infinite;
+}
+
+@keyframes avail-pulse {
+  0% { transform: scale(0.75); opacity: 0.65; }
+  72% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Rough hand-drawn red underline beneath an important phrase */
+.hand-underline {
+  position: relative;
+  display: inline-block;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.hand-underline__svg {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -4px;
+  width: calc(100% + 4px);
+  height: 8px;
+  color: var(--color-red);
+  pointer-events: none;
+}
+
+/* Handwritten note + tiny line-art coffee cup in About section */
+.about__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  transform: rotate(-2.5deg);
+  transform-origin: left center;
+}
+
+.about__note-text {
+  font-size: 1.22rem;
+  line-height: 1;
+  color: var(--color-gold-bright);
+}
+
+.coffee-cup {
+  width: 24px;
+  height: 24px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.coffee-cup__steam {
+  color: var(--color-gold);
+  opacity: 0.85;
+  animation: steam-rise 2.8s ease-in-out infinite;
+}
+
+.coffee-cup__steam:nth-of-type(2) {
+  animation-delay: 0.55s;
+}
+
+@keyframes steam-rise {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-2px); opacity: 0.9; }
+}
+
+/* Subtle mobile tweaks */
+@media (max-width: 768px) {
+  .btn--primary {
+    padding: 0.82rem 1.35rem;
+  }
+
+  .btn--secondary {
+    min-height: 36px;
+  }
+
+  .btn--text {
+    min-height: 36px;
+  }
+
+  .hero__hand-arrow {
+    display: none;
+  }
+
+  .about__note {
+    transform: rotate(-1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand-wave,
+  .availability-dot::after,
+  .coffee-cup__steam {
+    animation: none !important;
+  }
+
+  .btn__roll > span,
+  .btn__arrow,
+  .btn--primary::before,
+  .btn--secondary::before,
+  .btn--text::after {
+    transition: none !important;
+  }
+}

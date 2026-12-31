@@ -1,0 +1,610 @@
+/* ==========================================================================
+   PHASE 21 — PROFESSIONAL PROJECT SHOWCASE (Scoped in .portfolio-middle)
+   Horizontal 40% / 60% project cards:
+     Background: #111111 | Hover: #161616 | Border: 1px solid #272727
+     Radius: 16px | Internal padding: 24px | Card gap: 24px
+     Subtle lift (-3px), border brighten, 1.04 image zoom, colored SVG badges,
+     bottom action row (Live Demo / GitHub / expandable inline Case Study).
+   Mobile: Screenshot stacks cleanly above card content.
+   ========================================================================== */
+
+.portfolio-middle .pshow {
+  background-color: var(--pm-bg);
+}
+
+.portfolio-middle .pshow__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 2.5rem;
+}
+
+.portfolio-middle .pshow__heading {
+  font-family: var(--pm-font);
+  font-size: clamp(2.125rem, 4.2vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: var(--pm-text);
+}
+
+.portfolio-middle .pshow__subtitle {
+  font-family: var(--pm-font);
+  font-size: clamp(0.95rem, 1.25vw, 1.0625rem);
+  line-height: 1.6;
+  color: var(--pm-text-muted);
+  max-width: 58ch;
+}
+
+/* Vertical stack of horizontal cards with 24px gap */
+.portfolio-middle .pshow__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.portfolio-middle .pcard {
+  border: 1px solid #26231e;
+  border-radius: 16px;
+  background-color: #0b0a09;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.portfolio-middle .pcard[hidden] {
+  display: none;
+}
+
+.portfolio-middle .pcard:hover {
+  transform: translateY(-3px);
+  border-color: #474035;
+  background-color: #14120f;
+}
+
+/* Top horizontal 40% / 60% row */
+.portfolio-middle .pcard__main {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+  align-items: stretch;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* LEFT SIDE (40%): 16:9 media frame */
+.portfolio-middle .pcard__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 1px solid #242424;
+  background-color: #0b0b0b;
+  overflow: hidden;
+  align-self: center;
+}
+
+.portfolio-middle .pcard__media img.pcard__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.portfolio-middle .pcard__media img.pcard__img.is-contain {
+  object-fit: contain;
+}
+
+/* Soften pure-white screenshots inside dark cards so luminance stays cohesive */
+.portfolio-middle .pcard__media.is-light-bg {
+  filter: brightness(0.92);
+  transition: filter 0.26s ease;
+}
+
+.portfolio-middle .pcard:hover .pcard__media.is-light-bg,
+.portfolio-middle .pcard__media.is-light-bg:focus-within {
+  filter: brightness(1);
+}
+
+/* Hover-reveal secondary architecture / tech-stack diagram */
+.portfolio-middle .pcard__media.has-hover-media {
+  cursor: pointer;
+}
+
+.portfolio-middle .pcard__img-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #f7fafc;
+  padding: 6px;
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+  transition:
+    opacity 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.portfolio-middle .pcard__media.has-hover-media:hover .pcard__img-hover,
+.portfolio-middle .pcard__media.has-hover-media:focus-within .pcard__img-hover,
+.portfolio-middle .pcard:hover .pcard__media.has-hover-media .pcard__img-hover {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.portfolio-middle .pcard__media.has-hover-media .pcard__status {
+  transition: opacity 0.22s ease;
+}
+
+.portfolio-middle .pcard__media.has-hover-media:hover .pcard__status,
+.portfolio-middle .pcard__media.has-hover-media:focus-within .pcard__status,
+.portfolio-middle .pcard:hover .pcard__media.has-hover-media .pcard__status {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portfolio-middle .pcard__media-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.26rem 0.62rem;
+  border: 1px solid rgba(173, 160, 141, 0.42);
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.84);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c8c8c8;
+  cursor: pointer;
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.portfolio-middle .pcard__media-hint:hover,
+.portfolio-middle .pcard__media-hint:focus-visible {
+  border-color: #ada08d;
+  background-color: #948166;
+  color: #000000;
+  outline: none;
+}
+
+.portfolio-middle .pcard__media.has-hover-media:hover .pcard__img {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-middle .pcard__img-hover {
+    transition: none !important;
+  }
+}
+
+.portfolio-middle .pcard:hover .pcard__media img.pcard__img {
+  transform: scale(1.04);
+}
+
+/* Honest emblem / pending screenshot visual inside 16:9 frame */
+.portfolio-middle .pcard-plate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  background:
+    radial-gradient(circle at 68% 40%, rgba(148, 129, 102, 0.16), transparent 62%),
+    linear-gradient(180deg, #0d0c0a 0%, #050504 100%);
+  transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.portfolio-middle .pcard:hover .pcard-plate {
+  transform: scale(1.04);
+}
+
+.portfolio-middle .pcard-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.portfolio-middle .pcard-plate__center {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  mix-blend-mode: lighten;
+}
+
+.portfolio-middle .pcard-plate__logo {
+  max-width: 62%;
+  max-height: 68%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.portfolio-middle .pcard-plate__ghost {
+  font-family: var(--pm-font);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(245, 245, 245, 0.22);
+  text-align: center;
+}
+
+.portfolio-middle .pcard-plate__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: #8a8a8a;
+}
+
+/* Status pill floating cleanly at top-left of 16:9 media */
+.portfolio-middle .pcard__status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(8, 8, 8, 0.84);
+  font-family: var(--pm-font);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+
+.portfolio-middle .pcard__status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--pm-accent-bright);
+}
+
+.portfolio-middle .pcard__status.is-wip::before {
+  background-color: var(--color-gold-bright, #ada08d);
+}
+
+/* RIGHT SIDE (60%): Title, description, colored SVG badges, actions */
+.portfolio-middle .pcard__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding-right: 12px;
+}
+
+.portfolio-middle .pcard__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.portfolio-middle .pcard__title-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.portfolio-middle .pcard__index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pm-accent-bright);
+}
+
+.portfolio-middle .pcard__title {
+  font-family: var(--pm-font);
+  font-size: clamp(1.25rem, 2vw, 1.48rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #f5f5f5;
+}
+
+.portfolio-middle .pcard__desc {
+  font-family: var(--pm-font);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #a3a3a3;
+}
+
+/* Compact Tech Badges with original SVG brand logo colors */
+.portfolio-middle .pcard__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.portfolio-middle .pbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.62rem;
+  border: 1px solid #26231e;
+  border-radius: 9999px;
+  background-color: #14120f;
+  font-family: var(--pm-font);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #c8c8c8;
+  line-height: 1.2;
+}
+
+.portfolio-middle .pbadge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--badge-color, #d4d4d4);
+}
+
+.portfolio-middle .pbadge--concept {
+  border-style: dashed;
+  border-color: rgba(212, 160, 44, 0.45);
+  color: #d4b26a;
+}
+
+/* Bottom Action Row: Left = Live Demo | Right = GitHub + Case Study */
+.portfolio-middle .pcard__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid #222222;
+}
+
+.portfolio-middle .pcard__actions-left,
+.portfolio-middle .pcard__actions-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.portfolio-middle .paction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.38rem 0.8rem;
+  border: 1px solid #2e2922;
+  border-radius: 9px;
+  background-color: #14120f;
+  font-family: var(--pm-font);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #c8c8c8;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.16s ease;
+}
+
+.portfolio-middle .paction:active {
+  transform: scale(0.97);
+}
+
+.portfolio-middle .paction:hover,
+.portfolio-middle .paction:focus-visible {
+  border-color: var(--pm-accent-bright);
+  background-color: rgba(148, 129, 102, 0.16);
+  color: #ada08d;
+  outline: none;
+}
+
+.portfolio-middle .paction svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-middle .paction:hover .paction__diag {
+  transform: translate(2px, -2px);
+}
+
+.portfolio-middle .paction--case[aria-expanded='true'] {
+  border-color: var(--pm-accent-bright);
+  color: var(--pm-accent-bright);
+  background-color: rgba(148, 129, 102, 0.14);
+}
+
+.portfolio-middle .paction--case[aria-expanded='true'] .paction__diag {
+  transform: rotate(90deg);
+}
+
+/* --- Expandable Inline Case Study Drawer inside each card --- */
+.portfolio-middle .pcard__case {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.portfolio-middle .pcard.is-expanded .pcard__case {
+  grid-template-rows: 1fr;
+}
+
+.portfolio-middle .pcard__case-inner {
+  overflow: hidden;
+}
+
+.portfolio-middle .pcard__case-body {
+  padding: 20px 24px 24px;
+  border-top: 1px solid #26231e;
+  background-color: #070706;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
+}
+
+.portfolio-middle .pcase-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.portfolio-middle .pcase-block--full {
+  grid-column: 1 / -1;
+}
+
+.portfolio-middle .pcase-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pm-accent-bright);
+}
+
+.portfolio-middle .pcase-text {
+  font-family: var(--pm-font);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #b8b8b8;
+}
+
+.portfolio-middle .pcase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.portfolio-middle .pcase-list li {
+  position: relative;
+  padding-left: 0.9rem;
+  font-family: var(--pm-font);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: #b8b8b8;
+}
+
+.portfolio-middle .pcase-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--pm-accent-bright);
+}
+
+/* --- View All Projects Button --- */
+.portfolio-middle .pshow__more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.portfolio-middle .pshow__more-wrap[hidden] {
+  display: none;
+}
+
+.portfolio-middle .pshow__more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.55rem 1.35rem;
+  border: 1px solid #2e2922;
+  border-radius: 9999px;
+  background-color: #0b0a09;
+  font-family: var(--pm-font);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #c8c8c8;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.16s ease;
+}
+
+.portfolio-middle .pshow__more-btn:hover,
+.portfolio-middle .pshow__more-btn:focus-visible {
+  border-color: var(--pm-accent-bright);
+  background-color: #14120f;
+  outline: none;
+}
+
+.portfolio-middle .pshow__more-btn:active {
+  transform: scale(0.97);
+}
+
+.portfolio-middle .pshow__more-btn svg {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-middle .pshow__more-btn[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+/* --- Mobile: Stack screenshot cleanly above card content --- */
+@media (max-width: 768px) {
+  .portfolio-middle .pcard__main {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .portfolio-middle .pcard__content {
+    padding-right: 0;
+  }
+
+  .portfolio-middle .pcard__case-body {
+    grid-template-columns: 1fr;
+    padding: 16px 18px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-middle .pcard,
+  .portfolio-middle .pcard__media img.pcard__img,
+  .portfolio-middle .pcard-plate,
+  .portfolio-middle .pcard__case,
+  .portfolio-middle .paction svg {
+    transition: none !important;
+  }
+}

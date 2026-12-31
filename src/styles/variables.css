@@ -1,0 +1,113 @@
+/* ==========================================================================
+   DESIGN TOKENS — Obsidian, Bronze, Champagne Sand & Silver Editorial System
+   Core palette: #000000 · #948166 · #C8C8C8 · #ADA08D
+   ========================================================================== */
+
+:root {
+  /* --- Palette: Surfaces & Pure Obsidian Black --- */
+  --color-bg: #000000;
+  --color-bg-deep: #000000;
+  --color-bg-elevated: #0b0a09;
+  --color-surface: #11100d;
+  --color-surface-hover: #181612;
+
+  /* --- Palette: Primary Bronze & Champagne Sand Accents --- */
+  --color-red: #948166;
+  --color-red-bright: #ada08d;
+  --color-red-deep: #4e4334;
+  --color-red-dark: #1d1812;
+  --color-red-glow: rgba(148, 129, 102, 0.34);
+  --color-red-wash: rgba(148, 129, 102, 0.1);
+
+  /* --- Palette: Champagne Sand Highlights --- */
+  --color-gold: #948166;
+  --color-gold-bright: #ada08d;
+  --color-gold-dim: rgba(173, 160, 141, 0.34);
+  --color-gold-wash: rgba(148, 129, 102, 0.1);
+
+  /* --- Palette: Brushed Silver Ink & Neutrals --- */
+  --color-text: #c8c8c8;
+  --color-text-secondary: #a8a39b;
+  --color-text-muted: #8b857b;
+  --color-text-inverse: #000000;
+
+  /* --- Palette: Structural Hairlines --- */
+  --color-border: rgba(173, 160, 141, 0.18);
+  --color-border-strong: rgba(200, 200, 200, 0.28);
+  --color-border-red: rgba(173, 160, 141, 0.56);
+
+  /* --- Palette: Collaborative AI Agent Cursors --- */
+  --color-agent-primary: #ada08d;
+  --color-agent-secondary: #c8c8c8;
+  --color-agent-tertiary: #948166;
+  --color-agent-box-bg: rgba(148, 129, 102, 0.08);
+
+  /* --- Typography: Families --- */
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Typography: Fluid Scale --- */
+  --text-backdrop: clamp(4.75rem, 19.8vw, 19.5rem);
+  --text-hero-name: clamp(3.3rem, 7.6vw, 7.25rem);
+  --text-hero-role: clamp(1.15rem, 1.95vw, 1.9rem);
+  --text-display-lg: clamp(3rem, 8.5vw, 8.5rem);
+  --text-heading: clamp(2rem, 5vw, 4.75rem);
+  --text-subheading: clamp(1.25rem, 2.2vw, 1.875rem);
+  --text-body-lg: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-body: clamp(0.875rem, 1vw, 0.96875rem);
+  --text-micro: 0.72rem;
+  --text-nano: 0.625rem;
+
+  /* --- Typography: Leading & Tracking --- */
+  --leading-display: 0.86;
+  --leading-tight: 0.96;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-display: -0.02em;
+  --tracking-backdrop: -0.025em;
+  --tracking-condensed: 0.015em;
+  --tracking-body: -0.005em;
+  --tracking-micro: 0.14em;
+  --tracking-nano: 0.15em;
+
+  /* --- Layout & Spacing --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+
+  --container-max: 1440px;
+  --container-pad: clamp(1.25rem, 4.2vw, 3.75rem);
+  --header-height: 4.5rem;
+  --section-pad-y: clamp(5rem, 10vw, 9rem);
+
+  /* --- Geometry (Strict Brutalist Sharp Edges) --- */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-full: 9999px;
+  --border-width: 1px;
+
+  /* --- Z-Index Layers --- */
+  --z-background: 0;
+  --z-content: 10;
+  --z-header: 50;
+  --z-agents: 60;
+  --z-overlay: 80;
+  --z-modal: 100;
+
+  /* --- Motion Tokens --- */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sharp: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 650ms;
+}

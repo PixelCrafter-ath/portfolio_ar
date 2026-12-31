@@ -1,0 +1,422 @@
+/* ==========================================================================
+   GLOBAL BASE, RESET, TYPOGRAPHY & FLOATING NAVIGATION
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #2f2a22 #000000;
+}
+
+/* Dark-themed scrollbar for WebKit/Chromium browsers */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2a22;
+  border: 2px solid #000000;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-red);
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Subtle cinema film grain at very low opacity (pure CSS SVG, zero cost) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 92;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background-color: var(--color-red);
+  color: #000000;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-red-bright);
+  outline-offset: 3px;
+}
+
+/* --- Accessibility Utilities --- */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--space-4);
+  z-index: var(--z-modal);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-red);
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Layout Container & Structural Grid --- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-left: max(var(--container-pad), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--container-pad), env(safe-area-inset-right, 0px));
+}
+
+.section-shell {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  border-bottom: var(--border-width) solid var(--color-border);
+  z-index: var(--z-content);
+}
+
+/* --- Subtle Top Scroll Progress Indicator (Phase 8) --- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-red-deep) 0%,
+    var(--color-red-bright) 84%,
+    var(--color-gold-bright) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 90;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.section-meta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.section-meta .t-nano {
+  color: rgba(173, 160, 141, 0.78);
+}
+
+.section-meta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--border-width);
+  background-color: var(--color-border);
+  transform-origin: left center;
+  transform: scaleX(var(--line-scale, 1));
+  will-change: transform;
+}
+
+/* --- Typography Classes --- */
+.t-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 400;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+
+.t-heading {
+  font-family: var(--font-condensed);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-condensed);
+  text-transform: uppercase;
+}
+
+.t-subheading {
+  font-family: var(--font-condensed);
+  font-size: var(--text-subheading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.t-micro {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.t-nano {
+  font-family: var(--font-mono);
+  font-size: var(--text-nano);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-nano);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.accent-red {
+  color: var(--color-red);
+}
+
+/* --- Compact Floating Top-Center Navigation --- */
+.site-header {
+  position: fixed;
+  top: calc(clamp(0.9rem, 2.2vh, 1.5rem) + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-header);
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+}
+
+.site-header__bar {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.8vw, 1.6rem);
+  padding: 0.42rem 1.15rem 0.42rem 0.45rem;
+  background-color: rgba(8, 8, 7, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: var(--border-width) solid rgba(173, 160, 141, 0.18);
+  border-radius: var(--radius-full);
+}
+
+/* Native smooth scroll disabled when Lenis takes over */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-red);
+  color: #000000;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-sharp);
+}
+
+.site-brand:hover {
+  background-color: var(--color-red-bright);
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 1.5vw, 1.45rem);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-sharp);
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--color-red-bright);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-fast) var(--ease-sharp);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: var(--color-text);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-nav__link[aria-current='true'] {
+  color: var(--color-text);
+}
+
+.site-nav__link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+/* Consistent tactile press feedback across auxiliary controls */
+.contact-copy-btn:active,
+.marquee-pause-btn:active,
+.lightbox__btn:active,
+.case-study__close:active,
+.orbit-cta:active {
+  transform: scale(0.97);
+}
+
+/* Compact Copy-Confirmation Toast */
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-modal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.05rem;
+  border: var(--border-width) solid var(--color-gold-dim);
+  border-radius: 3px;
+  background-color: rgba(8, 8, 7, 0.96);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.24s var(--ease-editorial),
+    transform 0.28s var(--ease-editorial);
+}
+
+.copy-toast[hidden] {
+  display: none;
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.copy-toast svg {
+  color: #22c55e;
+  flex-shrink: 0;
+}
+
+/* --- Footer base overridden cleanly in contact.css --- */

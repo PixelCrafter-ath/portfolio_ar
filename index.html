@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Atharva Randive — Backend Developer &amp; Software Engineer in Kolhapur, India. 7x Hackathon Winner, AIR 52 (Polaris School), building backend systems, APIs, and intelligent software."
+    />
+    <meta name="author" content="Atharva Randive" />
+    <meta name="robots" content="index, follow" />
+    <title>Atharva Randive — Backend Developer &amp; Software Engineer</title>
+
+    <!-- Custom AR. Monogram Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Social Sharing Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Atharva Randive Portfolio" />
+    <meta property="og:title" content="Atharva Randive — Backend Developer &amp; Software Engineer" />
+    <meta
+      property="og:description"
+      content="Backend Developer &amp; Software Engineer from Kolhapur, India. 7x Hackathon Winner building resilient APIs, backend systems, and intelligent software."
+    />
+    <meta property="og:image" content="/images/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Atharva Randive — Backend Developer &amp; Software Engineer portfolio hero"
+    />
+
+    <!-- Twitter / X Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Atharva Randive — Backend Developer &amp; Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Backend Developer &amp; Software Engineer from Kolhapur, India. 7x Hackathon Winner building backend systems, APIs, and intelligent software."
+    />
+    <meta name="twitter:image" content="/images/og-preview.jpg" />
+
+    <!-- Structured Data (Verified Identity Only) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Atharva Randive",
+        "jobTitle": "Backend Developer & Software Engineer",
+        "email": "mailto:atharvarandive28@gmail.com",
+        "telephone": "+91 9579260830",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kolhapur",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Dr. D.Y. Patil College of Engineering, Kolhapur"
+        },
+        "sameAs": [
+          "https://github.com/PixelCrafter-ath",
+          "https://www.linkedin.com/in/atharva-randive-b2606032b/"
+        ]
+      }
+    </script>
+
+    <!-- Preload optimized LCP hero portrait -->
+    <link rel="preload" as="image" type="image/webp" href="/images/atharva.webp" fetchpriority="high" />
+
+    <!-- Progressive enhancement: prevents flash before GSAP opening starts; safe if JS is disabled -->
+    <script>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim-pending');
+      }
+    </script>
+
+    <!-- Editorial Typography: Anton (Display), Barlow Condensed (Headings), Inter (Body), JetBrains Mono (Micro), Caveat (Handwritten annotations only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Compact Floating Top-Center Navigation -->
+    <header class="site-header">
+      <div class="site-header__bar" data-agent-target="navigation">
+        <a class="site-brand" href="#hero" aria-label="Atharva Randive home">
+          <span data-bind="identity.monogram">AR.</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="#hero" aria-current="true">Home</a></li>
+            <li><a class="site-nav__link" href="#projects">Work</a></li>
+            <li><a class="site-nav__link" href="#about">About</a></li>
+            <li><a class="site-nav__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- 01 / CINEMATIC HERO SECTION -->
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <!-- Ambient dark-red studio key light & vignette -->
+        <div class="hero__ambient" aria-hidden="true"></div>
+        <div class="hero__vignette" aria-hidden="true"></div>
+
+        <!-- Layer 1: Massive Background Typography -->
+        <div class="hero__backdrop" aria-hidden="true">
+          <span class="hero__backdrop-word" data-agent-target="backdrop">PORTFOLIO</span>
+        </div>
+
+        <!-- Layer 2: Monochrome Portrait with Red Rim Lighting -->
+        <div class="hero__portrait-layer">
+          <div class="hero__portrait-stage" id="hero-portrait-stage" data-agent-target="portrait">
+            <picture>
+              <source srcset="/images/atharva.webp" type="image/webp" />
+              <img
+                id="hero-portrait-img"
+                class="hero__portrait-img"
+                src="/images/atharva.png"
+                alt="Monochrome portrait of Atharva Randive, Backend Developer and Software Engineer"
+                width="814"
+                height="1066"
+                loading="eager"
+                decoding="sync"
+                fetchpriority="high"
+              />
+            </picture>
+            <div class="hero__portrait-placeholder" aria-hidden="true">
+              <span class="t-micro accent-red">Portrait Placeholder</span>
+              <span class="t-nano">Add /public/images/atharva.png</span>
+            </div>
+          </div>
+          <div class="hero__portrait-fade" aria-hidden="true"></div>
+        </div>
+
+        <!-- Layer 3: Introduction (Left) + Secondary Vertical Stats (Right) -->
+        <div class="container hero__content">
+          <div class="hero__spacer" aria-hidden="true"></div>
+
+          <div class="hero__intro">
+            <p class="hero__greeting greeting-row" data-agent-target="greeting">
+              <span data-bind="identity.greeting">Hello, I&rsquo;m</span>
+              <svg
+                class="hand-wave"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 11V6a2 2 0 0 0-4 0v4" />
+                <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+            </p>
+
+            <h1 id="hero-title" class="hero__title" data-agent-target="hero-name">
+              <span class="hero__title-line" data-bind="identity.firstName">ATHARVA</span>
+              <span class="hero__title-line">
+                <span data-bind="identity.lastName">RANDIVE</span><span class="hero__dot">.</span>
+              </span>
+            </h1>
+
+            <p class="hero__role" data-agent-target="role">
+              <span>BACKEND DEVELOPER</span>
+              <span>&amp; SOFTWARE ENGINEER</span>
+            </p>
+
+            <p class="hero__description" data-agent-target="description" data-bind="identity.heroDescription">
+              I build backend systems, APIs and intelligent software that solve real-world problems.
+            </p>
+
+            <div class="hero__cta-row">
+              <a class="hero__cta btn btn--primary" href="#projects" data-agent-target="cta" data-magnetic>
+                <span class="btn__content">
+                  <span class="btn__roll">
+                    <span>View Work</span>
+                    <span aria-hidden="true">View Work</span>
+                  </span>
+                  <span class="btn__arrow btn__arrow--diag" aria-hidden="true">
+                    <i data-lucide="arrow-up-right" width="14" height="14"></i>
+                  </span>
+                </span>
+              </a>
+
+              <svg
+                class="hero__hand-arrow"
+                viewBox="0 0 56 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 10C16 4 30 6 42 21" />
+                <path d="M35 21L43 22L42 13" />
+              </svg>
+            </div>
+
+            <div class="hero__micro-row" data-agent-target="hero-meta">
+              <span class="hero__micro-item" data-bind="identity.basedLabel">
+                Based in Kolhapur, India
+              </span>
+              <span class="hero__micro-item availability-badge">
+                <span class="availability-dot" aria-hidden="true"></span>
+                <span data-bind="identity.availabilityLabel">Open to internships</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero__middle-gap" aria-hidden="true"></div>
+
+          <aside class="hero__stats" aria-label="Key milestones" id="hero-stats" data-agent-target="stats">
+            <div class="hero__stat">
+              <span class="hero__stat-value">07</span>
+              <span class="hero__stat-label">Hackathon Wins</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">101+</span>
+              <span class="hero__stat-label">LeetCode Problems</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">8.5</span>
+              <span class="hero__stat-label">CGPA</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Hero-contained AI agent overlay (position: absolute inside #hero) -->
+        <div id="agent-layer" class="agent-layer" aria-hidden="true"></div>
+
+        <!-- Hero-contained Live Agents Control Bar & Activity Panel -->
+        <aside id="agent-dock" class="agent-dock" aria-label="Simulated AI agent controls">
+          <div
+            id="agent-activity-panel"
+            class="agent-panel"
+            role="region"
+            aria-label="Simulated agent activity"
+            hidden
+          >
+            <div class="agent-panel__head">
+              <div class="agent-panel__title-group">
+                <span class="agent-panel__title">Simulated Agents</span>
+                <span class="agent-panel__disclaimer">
+                  Frontend animation simulation — no external AI API.
+                </span>
+              </div>
+              <button
+                id="agent-panel-close"
+                class="agent-panel__close"
+                type="button"
+                aria-label="Close agent activity panel"
+              >
+                <i data-lucide="x" width="14" height="14" aria-hidden="true"></i>
+              </button>
+            </div>
+            <ul id="agent-panel-list" class="agent-panel__list" aria-live="polite"></ul>
+          </div>
+
+          <div class="agent-control" role="toolbar" aria-label="Agent animation toolbar">
+            <button
+              id="agent-status-btn"
+              class="agent-control__status-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="agent-activity-panel"
+              aria-label="Toggle simulated agent activity list"
+            >
+              <span class="agent-control__dot" aria-hidden="true"></span>
+              <span id="agent-status-text">
+                <span class="agent-control__label-full">12 AGENTS LIVE</span>
+                <span class="agent-control__label-short">4 LIVE</span>
+              </span>
+              <i
+                class="agent-control__chevron"
+                data-lucide="chevron-up"
+                width="12"
+                height="12"
+                aria-hidden="true"
+              ></i>
+            </button>
+
+            <span class="agent-control__sep" aria-hidden="true"></span>
+
+            <button
+              id="agent-toggle-btn"
+              class="agent-control__toggle"
+              type="button"
+              aria-pressed="true"
+              aria-label="Turn simulated agents off"
+            >
+              <i data-lucide="bot" width="13" height="13" aria-hidden="true"></i>
+              <span id="agent-toggle-text">
+                <span class="agent-control__label-full">AGENTS ON</span>
+                <span class="agent-control__label-short">ON</span>
+              </span>
+            </button>
+
+            <button
+              id="agent-pause-btn"
+              class="agent-control__pause"
+              type="button"
+              aria-pressed="false"
+              aria-label="Pause simulated agents"
+            >
+              <i id="agent-pause-icon" data-lucide="pause" width="11" height="11" aria-hidden="true"></i>
+              <span id="agent-pause-text">PAUSE</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ================================================================
+           PROTECTED BOUNDARY END: Hero above remains untouched.
+           REDESIGNED MIDDLE SECTIONS — strictly scoped inside .portfolio-middle
+           ================================================================ -->
+      <div class="portfolio-middle" id="portfolio-middle">
+      <!-- 02 / ABOUT & ACHIEVEMENTS -->
+      <section id="about" class="section-shell about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-meta">
+            <span class="t-micro"><span class="accent-red">01</span> / Behind the Code</span>
+            <span class="t-nano">PROFILE // CSE 2024–2028</span>
+          </div>
+
+          <!-- Cinematic Editorial Opening: Scroll-Driven Word Reveal + Portrait Parallax -->
+          <div class="about-editorial" id="about-editorial">
+            <div class="about-editorial__head">
+              <div class="about-editorial__title-group">
+                <div class="about-editorial__tag-row">
+                  <span class="about-editorial__code" aria-hidden="true">&lt;/&gt;</span>
+                  <span class="about-editorial__note-wrap">
+                    <span class="about-editorial__note font-hand">Always learning.</span>
+                    <svg
+                      class="about-editorial__underline"
+                      viewBox="0 0 156 12"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        data-about-draw
+                        d="M2 8C42 2 104 4 154 7"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+
+                <h2 id="about-title" class="about-editorial__heading">
+                  <span class="about-editorial__heading-line">A LITTLE</span>
+                  <span class="about-editorial__heading-line about-editorial__heading-line--red">
+                    ABOUT ME<span class="about-editorial__heading-dot">.</span>
+                  </span>
+                </h2>
+              </div>
+
+              <span class="t-nano about-editorial__kicker">KOLHAPUR, INDIA &mdash; B.TECH CSE</span>
+            </div>
+
+            <div class="about-editorial__grid">
+              <!-- Scroll-scrubbed word-by-word typography manifesto + Currently exploring -->
+              <div class="about-editorial__copy">
+                <div class="about-manifesto" id="about-manifesto">
+                  <p class="sr-only" id="about-manifesto-sr">
+                    I&rsquo;m Atharva, a Computer Science undergraduate focused on Backend Engineering,
+                    designing reliable APIs and solving Real-world Problems. I enjoy understanding how
+                    Software Systems work underneath the interface — from databases and event queues
+                    to practical Hardware Integration that bridges code and the physical world.
+                  </p>
+                  <p class="about-manifesto__visual" id="about-manifesto-visual" aria-hidden="true"></p>
+                </div>
+
+                <div class="about-exploring" id="about-exploring">
+                  <h3 class="about-exploring__label">Currently exploring</h3>
+                  <ul class="about-exploring__list" id="about-exploring-list"></ul>
+                </div>
+              </div>
+
+              <!-- Optional monochrome personal photo with subtle ScrollTrigger parallax -->
+              <figure class="about-photo" id="about-photo">
+                <div class="about-photo__frame">
+                  <img
+                    id="about-photo-img"
+                    src="/images/atharva-profile.webp"
+                    alt="Profile portrait of Atharva Randive — Aspiring Backend Engineer"
+                    width="800"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="about-photo__caption">
+                  <span>Atharva Randive</span>
+                  <span class="accent-red">Backend &amp; Systems</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="about__layout">
+            <!-- Left Sticky Column: Mantra + Oversized Animated Counter -->
+            <div class="about__left">
+              <div class="about__mantra" aria-label="Build. Test. Ship.">
+                <span class="about__mantra-line">BUILD<span class="about__mantra-dot">.</span></span>
+                <span class="about__mantra-line about__mantra-line--red">TEST.</span>
+                <span class="about__mantra-line">SHIP<span class="about__mantra-dot">.</span></span>
+              </div>
+
+              <div class="about__feature-stat">
+                <div class="about__stat-figure" aria-label="07 Hackathon Wins">
+                  <span data-counter="hackathons">07</span><span class="about__stat-dot">.</span>
+                </div>
+                <p class="about__stat-caption">Hackathon Wins</p>
+                <p class="about__stat-sub">7x Winner &middot; AIR 52 Polaris School</p>
+
+                <div class="about__note" aria-hidden="true">
+                  <svg
+                    class="coffee-cup"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path class="coffee-cup__steam" stroke="currentColor" d="M8 6c0-1.4 1.2-1.4 1.2-2.8" />
+                    <path class="coffee-cup__steam" stroke="currentColor" d="M12.5 6c0-1.4 1.2-1.4 1.2-2.8" />
+                    <path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6Z" />
+                    <path d="M16 11h2.2a2.3 2.3 0 0 1 0 4.6H16" />
+                    <path d="M4 21h13" />
+                  </svg>
+                  <span class="about__note-text font-hand">Built with curiosity</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Editorial Column -->
+            <div class="about__right">
+              <!-- 02 / EDUCATION -->
+              <div class="about__block">
+                <div class="about__block-head">
+                  <h3 class="about__block-title">
+                    <span class="about__block-num">02</span>
+                    <span>Education</span>
+                  </h3>
+                  <span class="t-nano">Academic Record</span>
+                </div>
+                <div class="about__education">
+                  <p class="about__edu-degree" data-bind="education.degree">
+                    B.Tech Computer Science and Engineering
+                  </p>
+                  <p class="about__edu-college" data-bind="education.college">
+                    Dr. D.Y. Patil College of Engineering, Kolhapur
+                  </p>
+                  <div class="about__edu-meta">
+                    <div class="about__edu-item">
+                      <span class="t-nano">Batch</span>
+                      <span class="about__edu-value" data-bind="education.batch">2024–2028</span>
+                    </div>
+                    <div class="about__edu-item">
+                      <span class="t-nano">CGPA</span>
+                      <span class="about__edu-value">
+                        <span data-counter="cgpa">8.5</span> / 10
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 20 / ENGINEERING JOURNEY -->
+      <section id="journey" class="section-shell journey" aria-labelledby="journey-title">
+        <div class="container">
+          <div class="section-meta">
+            <span class="t-micro"><span class="accent-red">01.5</span> // Engineering Journey</span>
+            <span class="t-nano">PROJECTS &middot; PRACTICE &middot; DEGREE</span>
+          </div>
+
+          <div class="journey__header">
+            <h2 id="journey-title" class="journey__heading">Engineering Journey<span class="pm-h-dot">.</span></h2>
+            <p class="journey__subtitle">
+              My education, hands-on development experience and technical journey.
+            </p>
+          </div>
+
+          <div class="journey-timeline" id="journey-timeline">
+            <div class="journey-timeline__rail" aria-hidden="true">
+              <span class="journey-timeline__progress" id="journey-progress"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 23 / ACHIEVEMENTS & CERTIFICATIONS -->
+      <section id="achievements" class="section-shell ach23" aria-labelledby="achievements-title">
+        <div class="container">
+          <div class="section-meta">
+            <span class="t-micro"><span class="accent-red">02</span> // Milestones</span>
+            <span class="t-nano">PHOTOS &middot; WINS &middot; CERTIFICATIONS</span>
+          </div>
+
+          <div class="ach23__header">
+            <div class="ach23__header-copy">
+              <h2 id="achievements-title" class="ach23__heading">Achievements<span class="pm-h-dot">.</span></h2>
+              <p class="ach23__subtitle">
+                Hackathon victories, technical milestones and moments from my engineering journey.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="view-all-achievements-btn"
+              class="ach23__top-link"
+              aria-label="Open full achievements photo viewer"
+            >
+              <span>View all achievements</span>
+              <i data-lucide="arrow-up-right" width="15" height="15" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Segmented Gallery Filter Pills (bronze toggle style) -->
+          <div id="ach-filters" class="ach-filters" role="tablist" aria-label="Filter achievement photos" hidden></div>
+
+          <!-- Asymmetric Featured Photo Collage (1 large left + 2 stacked right + extras underneath) -->
+          <div id="ach-collage" class="ach-collage"></div>
+
+          <!-- Achievement List (01–03) -->
+          <div class="ach-subhead">
+            <h3 class="ach-subhead__title">Key Milestones</h3>
+          </div>
+          <ol id="ach23-list" class="ach-list"></ol>
+
+          <!-- Compact Certifications Cards -->
+          <div class="ach-subhead">
+            <h3 class="ach-subhead__title">Certifications</h3>
+          </div>
+          <div id="cert-grid" class="cert-grid"></div>
+        </div>
+      </section>
+
+      <!-- PHASE 22 / INTERACTIVE TECHNOLOGY ORBIT & QUICK SCAN -->
+      <section id="skills" class="section-shell orbit-section" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-meta">
+            <span class="t-micro"><span class="accent-red">03</span> // Tech Stack</span>
+            <span class="t-nano">ORBIT &amp; QUICK SCAN</span>
+          </div>
+
+          <div class="orbit-header">
+            <div class="orbit-header__copy">
+              <h2 id="skills-title" class="orbit-header__heading">Tech Stack<span class="pm-h-dot">.</span></h2>
+              <p class="orbit-header__subtitle">
+                Technologies I work with and tools I use to build software.
+              </p>
+            </div>
+
+            <!-- Segmented View Toggle with smooth sliding thumb -->
+            <div class="orbit-toggle" id="tech-view-toggle" role="tablist" aria-label="Tech Stack view mode">
+              <span class="orbit-toggle__thumb" id="orbit-toggle-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                id="tab-orbit"
+                class="orbit-toggle__btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-orbit"
+                data-view="orbit"
+              >
+                Orbit View
+              </button>
+              <button
+                type="button"
+                id="tab-quick"
+                class="orbit-toggle__btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-quick"
+                data-view="quick"
+              >
+                Quick Scan
+              </button>
+            </div>
+          </div>
+
+          <!-- Part 1: Five compact colored-top category cards -->
+          <div class="orbit-categories" id="orbit-categories"></div>
+
+          <!-- Part 2: Orbit Visualization Panel -->
+          <div id="panel-orbit" class="orbit-panel" role="tabpanel" aria-labelledby="tab-orbit">
+            <div class="orbit-stage-wrap" id="orbit-stage-wrap">
+              <div class="orbit-stage" id="orbit-stage" aria-label="Interactive orbital technology diagram">
+                <!-- Outer dotted ring (210px radius -> 420px diameter) -->
+                <div class="orbit-path orbit-path--outer" aria-hidden="true"></div>
+                <!-- Inner dotted ring (115px radius -> 230px diameter) -->
+                <div class="orbit-path orbit-path--inner" aria-hidden="true"></div>
+
+                <!-- Rotating tracks (inverse rotation keeps logos strictly upright) -->
+                <div class="orbit-ring orbit-ring--outer" id="orbit-ring-outer"></div>
+                <div class="orbit-ring orbit-ring--inner" id="orbit-ring-inner"></div>
+
+                <!-- Stationary Center Profile Photo -->
+                <div class="orbit-center" id="orbit-center">
+                  <img
+                    src="/images/atharva.webp"
+                    alt="Atharva Randive"
+                    width="120"
+                    height="120"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="orbit-foot">
+              <p class="orbit-foot__caption">My technical ecosystem &middot; Hover to pause</p>
+              <button
+                id="orbit-pause-btn"
+                class="orbit-pause-btn"
+                type="button"
+                aria-pressed="false"
+                aria-label="Pause orbit rotation"
+              >
+                <span class="orbit-pause-dot" aria-hidden="true"></span>
+                <span id="orbit-pause-label">Pause</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part 3: Quick Scan Categorized Grid Panel -->
+          <div id="panel-quick" class="quick-panel" role="tabpanel" aria-labelledby="tab-quick" hidden>
+            <div class="quick-grid" id="quick-scan-grid"></div>
+          </div>
+        </div>
+
+        <!-- Compact Orbit Tooltip -->
+        <div id="orbit-tooltip" class="orbit-tooltip" role="tooltip" hidden>
+          <div class="orbit-tooltip__head">
+            <span class="orbit-tooltip__name" id="orbit-tooltip-name"></span>
+            <span class="orbit-tooltip__cat" id="orbit-tooltip-cat"></span>
+          </div>
+          <span class="orbit-tooltip__usage" id="orbit-tooltip-usage"></span>
+        </div>
+      </section>
+
+      <!-- PHASE 21 / PROFESSIONAL PROJECT SHOWCASE -->
+      <section id="projects" class="section-shell pshow" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-meta">
+            <span class="t-micro"><span class="accent-red">04</span> // Selected Work</span>
+            <span class="t-nano" id="projects-count">04 // FEATURED BUILDS</span>
+          </div>
+
+          <div class="pshow__header">
+            <h2 id="projects-title" class="pshow__heading">My Projects<span class="pm-h-dot">.</span></h2>
+            <p class="pshow__subtitle">
+              Software projects combining backend engineering, computer vision and real-world problem solving.
+            </p>
+          </div>
+
+          <div id="projects-list" class="pshow__list" aria-live="polite"></div>
+
+          <div class="pshow__more-wrap" id="projects-more-wrap" hidden>
+            <button
+              id="view-all-projects-btn"
+              class="pshow__more-btn"
+              type="button"
+              aria-expanded="false"
+            >
+              <span id="view-all-projects-label">View All Projects</span>
+              <i data-lucide="chevron-down" width="15" height="15" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 24 / ENGINEERING NOTES (stays hidden until >=1 article is published) -->
+      <section id="notes" class="section-shell notes" aria-labelledby="notes-title" hidden>
+        <div class="container">
+          <div class="section-meta">
+            <span class="t-micro"><span class="accent-red">04.5</span> // Technical Writing</span>
+            <span class="t-nano">ENGINEERING NOTES</span>
+          </div>
+
+          <div class="notes__header">
+            <h2 id="notes-title" class="notes__heading">Engineering Notes<span class="pm-h-dot">.</span></h2>
+            <p class="notes__subtitle">
+              Things I&rsquo;ve learned while building software, debugging systems and exploring backend engineering.
+            </p>
+          </div>
+
+          <div id="notes-grid" class="notes-grid"></div>
+
+          <!-- Curated Study Notes & Reference PDF Library -->
+          <div id="study-notes-wrap" class="study-notes" hidden>
+            <div class="study-notes__header">
+              <h3 class="study-notes__heading">Study Notes &amp; Reference PDFs</h3>
+              <p class="study-notes__subtitle">
+                Saved revision sheets covering backend fundamentals, Git, JavaScript, and Docker &mdash; original creator credits preserved.
+              </p>
+            </div>
+            <div id="study-notes-grid" class="study-notes-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      </div>
+      <!-- ================================================================
+           PROTECTED BOUNDARY START: Contact & Footer below remain untouched.
+           ================================================================ -->
+
+      <!-- 04 / CONTACT -->
+      <section id="contact" class="section-shell contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-meta">
+            <span class="t-micro"><span class="accent-red">05</span> // Contact</span>
+            <span class="t-nano">CHANNEL // OPEN</span>
+          </div>
+
+          <div class="contact__header">
+            <h2 id="contact-title" class="contact__heading">
+              <span class="contact__heading-line">HAVE SOMETHING</span>
+              <span class="contact__heading-line">IN MIND?</span>
+              <span class="contact__heading-line contact__heading-line--accent contact__heading-wave-row">
+                <span>LET&rsquo;S TALK<span class="contact__heading-dot">.</span></span>
+                <svg
+                  class="contact__wave-hand"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 11V6a2 2 0 0 0-4 0v4" />
+                  <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                  <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                </svg>
+              </span>
+            </h2>
+            <p class="contact__sub">
+              Open to backend internships, software engineering opportunities and interesting
+              collaborations.
+            </p>
+          </div>
+
+          <div class="contact__grid">
+            <!-- Left Column: Direct Channels + Live IST Clock -->
+            <div class="contact__list-wrap">
+              <div class="contact__list" id="contact-list">
+                <!-- Populated dynamically from src/data/portfolio.js -->
+              </div>
+              <div class="contact-row contact-row--time">
+                <span class="contact-row__label">Local Time</span>
+                <span class="contact-row__value contact-clock" id="ist-clock" aria-live="off">--:--:-- IST</span>
+                <span class="contact-clock__tz">ASIA/KOLKATA</span>
+              </div>
+            </div>
+
+            <!-- Right Column: Large Circular Magnetic Red CTA with Rotating Text Ring -->
+            <div class="contact__cta-stage" id="contact-cta-stage">
+              <div class="orbit-cta-wrap" id="orbit-cta-wrap">
+                <svg class="orbit-cta__ring" viewBox="0 0 260 260" aria-hidden="true">
+                  <defs>
+                    <path
+                      id="contact-ring-path"
+                      d="M 130, 130 m -108, 0 a 108,108 0 1,1 216,0 a 108,108 0 1,1 -216,0"
+                    />
+                  </defs>
+                  <text class="orbit-cta__ring-text">
+                    <textPath href="#contact-ring-path" startOffset="0%" textLength="668">
+                      OPEN TO INTERNSHIPS &bull; BACKEND &amp; SYSTEMS &bull; LET&rsquo;S BUILD &bull;
+                    </textPath>
+                  </text>
+                </svg>
+
+                <a
+                  id="contact-circle-btn"
+                  class="orbit-cta"
+                  href="mailto:atharvarandive28@gmail.com"
+                  aria-label="Send an email to Atharva Randive"
+                >
+                  <span class="orbit-cta__label">
+                    <span>LET&rsquo;S</span>
+                    <span class="orbit-cta__line2">
+                      <span>TALK</span>
+                      <span class="orbit-cta__arrow" aria-hidden="true">
+                        <i data-lucide="arrow-up-right" width="26" height="26"></i>
+                      </span>
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <!-- Enormous Full-Width Wordmark with Mouse-Following Crimson Spotlight Mask -->
+      <div class="footer-wordmark" id="footer-wordmark" aria-hidden="true">
+        <div class="footer-wordmark__stage" id="footer-wordmark-stage">
+          <span class="footer-wordmark__text footer-wordmark__text--base">ATHARVA<span class="footer-wordmark__dot">.</span></span>
+          <span class="footer-wordmark__text footer-wordmark__text--reveal">ATHARVA<span class="footer-wordmark__dot">.</span></span>
+        </div>
+      </div>
+
+      <div class="container site-footer__inner">
+        <div class="site-footer__credits">
+          <span class="site-footer__credit">Designed &amp; built by Atharva Randive.</span>
+          <span class="site-footer__sub">Made with curiosity, code &amp; coffee &#9749;</span>
+        </div>
+
+        <div class="site-footer__right">
+          <span class="site-footer__year" id="footer-year">&copy; 2026</span>
+          <button
+            id="back-to-top"
+            class="btn btn--secondary btn--compact"
+            type="button"
+            data-magnetic
+            aria-label="Scroll back to top"
+          >
+            <span class="btn__content">
+              <span class="btn__roll">
+                <span>Back to Top</span>
+                <span aria-hidden="true">Back to Top</span>
+              </span>
+              <span class="btn__arrow btn__arrow--up" aria-hidden="true">
+                <i data-lucide="arrow-up" width="12" height="12"></i>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Accessible Gallery Lightbox Modal -->
+    <div
+      id="gallery-lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div class="lightbox__dialog">
+        <div class="lightbox__top">
+          <div class="lightbox__meta">
+            <span class="lightbox__title" id="lightbox-title"></span>
+            <span class="lightbox__caption" id="lightbox-caption"></span>
+          </div>
+          <div class="lightbox__controls">
+            <button id="lightbox-prev" class="lightbox__btn" type="button" aria-label="Previous photo">
+              <i data-lucide="chevron-left" width="16" height="16" aria-hidden="true"></i>
+            </button>
+            <button id="lightbox-next" class="lightbox__btn" type="button" aria-label="Next photo">
+              <i data-lucide="chevron-right" width="16" height="16" aria-hidden="true"></i>
+            </button>
+            <button id="lightbox-close" class="lightbox__btn" type="button" aria-label="Close gallery preview">
+              <i data-lucide="x" width="16" height="16" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="lightbox__stage">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessible Full-Screen Article Reader (Phase 24) -->
+    <div
+      id="article-reader"
+      class="article-reader"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Article reader"
+      hidden
+    >
+      <div id="article-reader-progress" class="article-reader__progress" aria-hidden="true"></div>
+
+      <div class="article-reader__topbar">
+        <button id="article-reader-back" class="article-reader__back" type="button">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to articles</span>
+        </button>
+        <span id="article-reader-meta" class="article-reader__meta-top"></span>
+      </div>
+
+      <div id="article-reader-scroll" class="article-reader__scroll" data-lenis-prevent>
+        <div class="article-reader__layout">
+          <nav id="article-toc" class="article-toc" aria-label="Table of contents">
+            <span class="article-toc__label">Contents</span>
+            <ol id="article-toc-list" class="article-toc__list"></ol>
+          </nav>
+
+          <article id="article-content" class="article-content"></article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Copy-Confirmation Toast -->
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden>
+      <i data-lucide="check" width="14" height="14" aria-hidden="true"></i>
+      <span id="copy-toast-text">Copied to clipboard</span>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
