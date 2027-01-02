@@ -550,6 +550,199 @@
   }
 }
 
+/* --- Bronze Segmented Project Filter Pills (matches Achievements toggle) --- */
+.portfolio-middle .pfilters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 4px;
+  border: 1px solid #26231e;
+  border-radius: 9999px;
+  background-color: #0b0a09;
+  margin-bottom: 1.5rem;
+}
+
+.portfolio-middle .pfilters[hidden] {
+  display: none;
+}
+
+.portfolio-middle .pfilter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.38rem 0.9rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  font-family: var(--pm-font);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #9a948b;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.portfolio-middle .pfilter-btn:hover,
+.portfolio-middle .pfilter-btn:focus-visible {
+  color: #f5f5f5;
+  outline: none;
+}
+
+.portfolio-middle .pfilter-btn.is-active {
+  background-color: var(--pm-accent);
+  color: #000000;
+  font-weight: 600;
+}
+
+.portfolio-middle .pfilter-count {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  opacity: 0.78;
+}
+
+.portfolio-middle .pfilter-btn.is-active .pfilter-count {
+  opacity: 1;
+  color: #000000;
+}
+
+/* --- Case Study Architecture Diagram (ErasureGuard) --- */
+.portfolio-middle .pcase-arch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid #26231e;
+  border-radius: 12px;
+  background-color: #0b0a09;
+}
+
+.portfolio-middle .pcase-arch__tier {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed #24211c;
+}
+
+.portfolio-middle .pcase-arch__tier:last-of-type {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.portfolio-middle .pcase-arch__label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #948166;
+}
+
+.portfolio-middle .pcase-arch__nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.portfolio-middle .pcase-arch__node {
+  padding: 0.34rem 0.65rem;
+  border: 1px solid #353027;
+  border-radius: 8px;
+  background-color: #14120f;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #dcd8d0;
+}
+
+.portfolio-middle .pcase-arch__caption {
+  margin: 0.25rem 0 0;
+  font-family: var(--pm-font);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #9a948b;
+}
+
+/* --- Core Verification Workflow Strip --- */
+.portfolio-middle .pcase-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #26231e;
+  border-radius: 12px;
+  background-color: #0b0a09;
+}
+
+.portfolio-middle .pcase-flow__step {
+  padding: 0.3rem 0.62rem;
+  border: 1px solid #2f2a22;
+  border-radius: 9999px;
+  background-color: #14120f;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #c8c8c8;
+}
+
+.portfolio-middle .pcase-flow__arrow {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #ada08d;
+}
+
+/* --- Chaos Engineering Scenarios Grid (SC-01 to SC-07) --- */
+.portfolio-middle .pcase-scenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.65rem;
+}
+
+.portfolio-middle .pcase-scenario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #26231e;
+  border-radius: 10px;
+  background-color: #0b0a09;
+}
+
+.portfolio-middle .pcase-scenario__id {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #ada08d;
+}
+
+.portfolio-middle .pcase-scenario__name {
+  font-family: var(--pm-font);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f5f5f5;
+}
+
+.portfolio-middle .pcase-scenario__detail {
+  font-family: var(--pm-font);
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: #9a948b;
+}
+
+@media (max-width: 640px) {
+  .portfolio-middle .pcase-arch__tier {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .portfolio-middle .pfilters {
+    border-radius: 14px;
+  }
+}
+
 /* --- Expandable Inline Case Study Drawer inside each card --- */
 .portfolio-middle .pcard__case {
   display: grid;

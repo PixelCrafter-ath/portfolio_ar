@@ -950,7 +950,7 @@ function bootstrap() {
         break;
       }
       case 'projects': {
-        const projectsController = initProjectShowcase(portfolioData.projects, { initialVisible: 4 });
+        const projectsController = initProjectShowcase(portfolioData.projects, { initialVisible: 5 });
         cleanups.push(() => projectsController?.destroy());
         queueIconsAndScrollRefresh(true);
         break;

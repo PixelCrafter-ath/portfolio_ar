@@ -28,6 +28,15 @@ import {
   siRadixui,
   siZod,
   siGithub,
+  siTypescript,
+  siVite,
+  siNestjs,
+  siPostgresql,
+  siDrizzle,
+  siMinio,
+  siDocker,
+  siVitest,
+  siGithubactions,
 } from 'simple-icons';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -52,6 +61,15 @@ const TECH_BRANDS = {
   'Radix UI': { path: siRadixui.path, color: '#e5e5e5' },
   Zod: { path: siZod.path, color: `#${siZod.hex}` },
   GitHub: { path: siGithub.path, color: '#f5f5f5' },
+  TypeScript: { path: siTypescript.path, color: '#5c9be0' },
+  Vite: { path: siVite.path, color: '#a78bfa' },
+  NestJS: { path: siNestjs.path, color: '#e8486b' },
+  PostgreSQL: { path: siPostgresql.path, color: '#6ba0ff' },
+  'Drizzle ORM': { path: siDrizzle.path, color: `#${siDrizzle.hex}` },
+  MinIO: { path: siMinio.path, color: '#e0526b' },
+  Docker: { path: siDocker.path, color: '#6b9bff' },
+  Vitest: { path: siVitest.path, color: '#5ce07f' },
+  'GitHub Actions': { path: siGithubactions.path, color: '#5ca9ff' },
 };
 
 function createBrandSvg(name) {
@@ -204,11 +222,15 @@ function buildCardMedia(project, cleanups) {
   const foot = document.createElement('div');
   foot.className = 'pcard-plate__foot';
   const left = document.createElement('span');
-  left.textContent = project.logo ? 'PROJECT EMBLEM' : 'SCREENSHOT PENDING';
+  left.textContent = project.logo
+    ? 'PROJECT EMBLEM'
+    : project.plateLabel || 'SCREENSHOT PENDING';
   const right = document.createElement('span');
-  right.textContent = project.expectedScreenshot
-    ? project.expectedScreenshot.replace(/^public\//, '/')
-    : project.category || '';
+  right.textContent =
+    project.plateRight ||
+    (project.expectedScreenshot
+      ? project.expectedScreenshot.replace(/^public\//, '/')
+      : project.category || '');
   foot.append(left, right);
 
   plate.append(center, foot);
@@ -288,15 +310,113 @@ function buildCaseStudyPanel(project, triggerId, panelId, cleanups) {
   };
 
   addText('Overview', cs.overview || project.description, true);
-  addText('Industrial Problem Statement', cs.problem);
+  addText(cs.problemLabel || 'Problem Statement', cs.problem);
   addText('My Contributions', cs.contribution);
   addText('Technology Stack', cs.techStackSummary, true);
-  addList('High-Level System Architecture', cs.architecture || project.highlights, true);
+
+  // Verified High-Level System Architecture Topology Diagram (strictly from repo docs)
+  if (cs.architectureDiagram && Array.isArray(cs.architectureDiagram.tiers)) {
+    const diagBlock = document.createElement('div');
+    diagBlock.className = 'pcase-block pcase-block--full';
+    const lbl = document.createElement('span');
+    lbl.className = 'pcase-label';
+    lbl.textContent = 'High-Level System Architecture';
+    const archWrap = document.createElement('div');
+    archWrap.className = 'pcase-arch';
+
+    for (const tier of cs.architectureDiagram.tiers) {
+      const row = document.createElement('div');
+      row.className = 'pcase-arch__tier';
+      const tLbl = document.createElement('span');
+      tLbl.className = 'pcase-arch__label';
+      tLbl.textContent = tier.label;
+      const nodes = document.createElement('div');
+      nodes.className = 'pcase-arch__nodes';
+      for (const nTxt of tier.nodes) {
+        const node = document.createElement('span');
+        node.className = 'pcase-arch__node';
+        node.textContent = nTxt;
+        nodes.appendChild(node);
+      }
+      row.append(tLbl, nodes);
+      archWrap.appendChild(row);
+    }
+
+    if (cs.architectureDiagram.caption) {
+      const cap = document.createElement('p');
+      cap.className = 'pcase-arch__caption';
+      cap.textContent = cs.architectureDiagram.caption;
+      archWrap.appendChild(cap);
+    }
+
+    diagBlock.append(lbl, archWrap);
+    body.appendChild(diagBlock);
+  } else {
+    addList('High-Level System Architecture', cs.architecture || project.highlights, true);
+  }
+
+  // Core Verification Workflow strip (optional)
+  if (Array.isArray(cs.coreWorkflow) && cs.coreWorkflow.length) {
+    const wfBlock = document.createElement('div');
+    wfBlock.className = 'pcase-block pcase-block--full';
+    const lbl = document.createElement('span');
+    lbl.className = 'pcase-label';
+    lbl.textContent = 'Core Verification Workflow';
+    const strip = document.createElement('div');
+    strip.className = 'pcase-flow';
+    cs.coreWorkflow.forEach((step, sIdx) => {
+      const pill = document.createElement('span');
+      pill.className = 'pcase-flow__step';
+      pill.textContent = step;
+      strip.appendChild(pill);
+      if (sIdx < cs.coreWorkflow.length - 1) {
+        const arr = document.createElement('span');
+        arr.className = 'pcase-flow__arrow';
+        arr.setAttribute('aria-hidden', 'true');
+        arr.textContent = '→';
+        strip.appendChild(arr);
+      }
+    });
+    wfBlock.append(lbl, strip);
+    body.appendChild(wfBlock);
+  }
+
+  addList('Implemented Capabilities (M0–M6)', cs.implementedFeatures, true);
+
+  // Chaos Scenarios SC-01..SC-07 grid (optional)
+  if (Array.isArray(cs.chaosScenarios) && cs.chaosScenarios.length) {
+    const scBlock = document.createElement('div');
+    scBlock.className = 'pcase-block pcase-block--full';
+    const lbl = document.createElement('span');
+    lbl.className = 'pcase-label';
+    lbl.textContent = 'Chaos Engineering Scenarios (Vulnerable & Guarded Modes)';
+    const grid = document.createElement('div');
+    grid.className = 'pcase-scenarios';
+    for (const sc of cs.chaosScenarios) {
+      const item = document.createElement('div');
+      item.className = 'pcase-scenario';
+      const idEl = document.createElement('span');
+      idEl.className = 'pcase-scenario__id';
+      idEl.textContent = sc.id;
+      const nameEl = document.createElement('strong');
+      nameEl.className = 'pcase-scenario__name';
+      nameEl.textContent = sc.name;
+      const detEl = document.createElement('span');
+      detEl.className = 'pcase-scenario__detail';
+      detEl.textContent = sc.detail;
+      item.append(idEl, nameEl, detEl);
+      grid.appendChild(item);
+    }
+    scBlock.append(lbl, grid);
+    body.appendChild(scBlock);
+  }
+
   addText('Microscope Integration', cs.microscopeIntegration, true);
   addList('Image Processing Workflow', cs.imageWorkflow, true);
   addText('Technical Challenges', cs.challenges);
   addText('Solution Approach', cs.solution);
-  addList('Verified Testing Results', cs.results, true);
+  addList('Verified Testing & CI Results', cs.results, true);
+  addList('Planned Work & Known Limitations', cs.plannedAndLimitations, true);
 
   // Approved public screenshots (click to enlarge in shared fullscreen viewer)
   if (Array.isArray(cs.screenshots) && cs.screenshots.length > 0) {
@@ -560,6 +680,91 @@ export function initProjectShowcase(projects = [], { initialVisible = 4 } = {}) 
 
   listEl.replaceChildren(frag);
 
+  // Bronze Segmented Category Filter Tabs (matches Achievements filter pills)
+  const filtersEl = document.getElementById('projects-filters');
+  let activeFilter = 'all';
+
+  const applyVisibility = () => {
+    let shownCount = 0;
+    cardEls.forEach((card, i) => {
+      const proj = projects[i];
+      const matchesFilter = activeFilter === 'all' || proj.filterGroup === activeFilter;
+      if (activeFilter === 'all') {
+        const visible = showingAll || i < initialVisible;
+        card.hidden = !visible;
+        if (visible) shownCount++;
+      } else {
+        card.hidden = !matchesFilter;
+        if (matchesFilter) shownCount++;
+      }
+    });
+
+    if (moreWrap) {
+      moreWrap.hidden = activeFilter !== 'all' || projects.length <= initialVisible;
+    }
+    if (countEl) {
+      countEl.textContent = `${String(shownCount).padStart(2, '0')} OF ${String(projects.length).padStart(2, '0')} // PROJECTS`;
+    }
+    ScrollTrigger.refresh();
+  };
+
+  if (filtersEl) {
+    const filterDefs = [
+      { id: 'all', label: 'All' },
+      { id: 'distributed', label: 'Distributed Systems' },
+      { id: 'ai-cv', label: 'AI & CV' },
+      { id: 'fullstack', label: 'Full-Stack' },
+      { id: 'hardware', label: 'Hardware & IoT' },
+    ]
+      .map((d) => ({
+        ...d,
+        count:
+          d.id === 'all'
+            ? projects.length
+            : projects.filter((p) => p.filterGroup === d.id).length,
+      }))
+      .filter((d) => d.count > 0);
+
+    if (filterDefs.length > 2) {
+      filtersEl.hidden = false;
+      const fFrag = document.createDocumentFragment();
+      const filterBtns = [];
+
+      for (const def of filterDefs) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = def.id === 'all' ? 'pfilter-btn is-active' : 'pfilter-btn';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', def.id === 'all' ? 'true' : 'false');
+        b.dataset.filter = def.id;
+
+        const lbl = document.createElement('span');
+        lbl.textContent = def.label;
+        const cnt = document.createElement('span');
+        cnt.className = 'pfilter-count';
+        cnt.textContent = String(def.count);
+        b.append(lbl, cnt);
+
+        const onFilter = () => {
+          if (activeFilter === def.id) return;
+          activeFilter = def.id;
+          for (const other of filterBtns) {
+            const isAct = other === b;
+            other.classList.toggle('is-active', isAct);
+            other.setAttribute('aria-selected', String(isAct));
+          }
+          applyVisibility();
+        };
+        b.addEventListener('click', onFilter);
+        cleanups.push(() => b.removeEventListener('click', onFilter));
+        filterBtns.push(b);
+        fFrag.appendChild(b);
+      }
+
+      filtersEl.replaceChildren(fFrag);
+    }
+  }
+
   // Wire "View All Projects" button when additional projects exist
   const hasExtra = projects.length > initialVisible;
   if (moreWrap && moreBtn && hasExtra) {
@@ -568,20 +773,13 @@ export function initProjectShowcase(projects = [], { initialVisible = 4 } = {}) 
 
     const onToggleMore = () => {
       showingAll = !showingAll;
-      cardEls.forEach((card, i) => {
-        if (i >= initialVisible) card.hidden = !showingAll;
-      });
       moreBtn.setAttribute('aria-expanded', String(showingAll));
       if (moreLabel) {
         moreLabel.textContent = showingAll
           ? 'Show Fewer Projects'
           : `View All Projects (${projects.length})`;
       }
-      if (countEl) {
-        const visibleCount = showingAll ? projects.length : initialVisible;
-        countEl.textContent = `${String(visibleCount).padStart(2, '0')} OF ${String(projects.length).padStart(2, '0')} // PROJECTS`;
-      }
-      ScrollTrigger.refresh();
+      applyVisibility();
     };
 
     moreBtn.addEventListener('click', onToggleMore);

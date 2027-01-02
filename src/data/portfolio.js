@@ -579,14 +579,15 @@ export const portfolioData = {
 
   /**
    * Phase 21 — Professional Project Showcase (centralized single source of truth).
-   * Top 4 displayed initially (`01 NODIQ-X`, `02 SecureVault`, `03 MyProctor.ai`, `04 PARAKH AI`);
-   * `05 Hackathon Buddy` reveals cleanly via the "View All Projects" button.
+   * Top 5 displayed initially (`01 NODIQ-X`, `02 SecureVault`, `03 Hackathon Buddy`,
+   * `04 MyProctor.ai`, `05 ErasureGuard`); `06 PARAKH AI` reveals via "View All Projects".
    * Zero fake screenshots, dummy statistics, or fabricated live/repo links.
    */
   projects: [
     {
       index: '01',
       id: 'nodiq-x',
+      filterGroup: 'ai-cv',
       title: 'NODIQ-X',
       subtitle: 'Industrial Microstructure Intelligence',
       category: 'CV & Industrial Systems',
@@ -613,6 +614,7 @@ export const portfolioData = {
       caseStudy: {
         overview:
           'NODIQ-X is an industrial computer vision platform for analysing ductile cast iron microstructures. It streamlines slide capture, automated standards-aligned evaluation, and structured reporting inside a unified web interface.',
+        problemLabel: 'Industrial Problem Statement',
         problem:
           'Manual evaluation of ductile cast iron nodularity from microscope slides is time-consuming and subject to reviewer variation when interpreting ISO 945-4 and JIS G 5502 reference charts across inspection batches.',
         contribution:
@@ -666,6 +668,7 @@ export const portfolioData = {
     {
       index: '02',
       id: 'securevault',
+      filterGroup: 'hardware',
       title: 'SecureVault',
       subtitle: 'Digital Forensic Evidence Protection',
       category: 'Hardware-Integrated Hackathon Project',
@@ -711,6 +714,7 @@ export const portfolioData = {
     {
       index: '03',
       id: 'hackathon-buddy',
+      filterGroup: 'fullstack',
       title: 'Hackathon Buddy',
       subtitle: 'AI-Powered Team & Ideation Platform',
       category: 'Full-Stack AI Platform',
@@ -755,6 +759,7 @@ export const portfolioData = {
     {
       index: '04',
       id: 'myproctor-ai',
+      filterGroup: 'ai-cv',
       title: 'MyProctor.ai',
       subtitle: 'AI-Powered Examination & Intelligent Proctoring',
       category: 'AI & Systems Engineering',
@@ -800,7 +805,126 @@ export const portfolioData = {
     },
     {
       index: '05',
+      id: 'erasureguard',
+      filterGroup: 'distributed',
+      title: 'ErasureGuard',
+      subtitle: 'Detect. Verify. Prevent. — Privacy Resilience Platform',
+      category: 'Distributed Systems / Backend Engineering / Privacy Engineering',
+      status: 'CI Verified · M0–M6',
+      description:
+        'A privacy-resilience verification platform that reproduces distributed failure conditions to detect and prevent deleted synthetic data from resurfacing after backup restoration, cache failures, delayed events, and disaster recovery.',
+      highlights: [
+        'Three isolated PostgreSQL 16 databases (APP_DB, CONTROL_DB, RECOVERY_DB) + dual Redis isolation',
+        'HMAC-SHA256 blind tombstones & AES-256-GCM envelope encryption with per-subject DEK crypto-shredding',
+        'Transactional outbox, durable inbox, idempotent BullMQ consumers & Dead Letter Queue',
+        'Chaos scenarios SC-01 to SC-07 across VULNERABLE and GUARDED modes, signed audit chain & RBAC',
+      ],
+      stack: [
+        'React',
+        'TypeScript',
+        'Vite',
+        'NestJS',
+        'PostgreSQL',
+        'Drizzle ORM',
+        'Redis',
+        'BullMQ',
+        'MinIO',
+        'Docker',
+        'Pino',
+        'Vitest',
+        'Playwright',
+        'GitHub Actions',
+      ],
+      repoUrl: 'https://github.com/PixelCrafter-ath/ErasureGuard',
+      liveUrl: '',
+      plateLabel: 'DETECT · VERIFY · PREVENT',
+      plateRight: 'M0–M6 · CI VERIFIED',
+      caseStudyButtonLabel: 'View Case Study',
+      caseStudy: {
+        overview:
+          'ErasureGuard is a synthetic-data-only privacy-resilience and distributed systems verification platform. Deleting a row from an application database does not guarantee it cannot return when older backups are restored, caches serve stale entries, events arrive out of order, workers retry jobs, or shredded encryption keys resurface. ErasureGuard reproduces those conditions safely, detects potential data resurrection, and verifies protective controls.',
+        problem:
+          'Distributed infrastructure introduces failure paths—backup rollbacks, dropped cache invalidations, delayed/reordered events, duplicate retries, partial projections, and key resurrection—that can quietly undermine deletion guarantees even after an erasure request originally succeeded.',
+        contribution:
+          'Architected and built the full M0–M6 TypeScript monorepo across apps/web (React 19 operational console), apps/api (NestJS REST/SSE control plane), apps/worker (headless NestJS outbox relay & BullMQ processors), and 8 shared packages covering contracts, config, crypto, three isolated Drizzle DB clients, Pino observability, and deterministic testing helpers—documented with 8 Architecture Decision Records (ADRs) and a hosted GitHub Actions CI gate.',
+        techStackSummary:
+          'Verified in repo: React 19, TypeScript (strict), Vite, NestJS, PostgreSQL 16 (3 isolated instances), Drizzle ORM, Redis 7 (split cache & queue), BullMQ, MinIO (S3-compatible backups), Docker Compose, Pino structured JSON logging, HMAC-SHA256 / AES-256-GCM / Argon2id, Vitest, Testing Library, Node integration suites, Playwright E2E, Nginx, and GitHub Actions CI. Note: OpenTelemetry and Supertest are not used in the current repository.',
+        architectureDiagram: {
+          caption: 'High-level topology verified from docs/SYSTEM_ARCHITECTURE.md & README.md (no direct DB access from console; API has no RECOVERY_DB credentials).',
+          tiers: [
+            {
+              label: 'Presentation',
+              nodes: ['React 19 Console (apps/web)'],
+            },
+            {
+              label: 'Control & SUT',
+              nodes: ['NestJS API (apps/api)', 'APP_DB (PostgreSQL 16)', 'CONTROL_DB (PostgreSQL 16)', 'redis-cache (LRU)'],
+            },
+            {
+              label: 'Async & Backup',
+              nodes: ['Transactional Outbox → BullMQ (redis-queue)', 'NestJS Worker (apps/worker)', 'MinIO (AES-256-GCM + SHA-256)'],
+            },
+            {
+              label: 'Quarantine Sandbox',
+              nodes: ['RECOVERY_DB (PostgreSQL 16 · Isolated restore & scan)'],
+            },
+          ],
+        },
+        coreWorkflow: [
+          'Synthetic Dataset',
+          'Create Backup',
+          'Request Erasure',
+          'Record Tombstone',
+          'Simulate Failure',
+          'Verify (Vulnerable / Guarded)',
+          'Findings & Receipt',
+        ],
+        implementedFeatures: [
+          'HMAC-SHA256 blind tombstones & canary fingerprints isolated inside CONTROL_DB',
+          'Transactional outbox relay (FOR UPDATE SKIP LOCKED) & durable inbox idempotent consumers',
+          'Dual Redis separation: redis-cache (allkeys-lru) vs redis-queue / BullMQ (AOF + noeviction)',
+          'AES-256-GCM backup envelope encryption, SHA-256 manifest checks & per-subject DEK crypto-shredding',
+          'Isolated backup restoration into RECOVERY_DB, resurrection scanning & automated remediation replay',
+          'Dead Letter Queue (DLQ), lease recovery & fencing tokens for worker reliability',
+          'Signed hash-chained audit trail with checkpoint integrity verification',
+          'Argon2id password hashing, HttpOnly sessions, double-submit CSRF, RBAC (AUDITOR / OPERATOR / ADMIN) & API key management',
+          'Pino structured JSON logging with correlation context and secret redaction (packages/observability)',
+          'Operational console modules covering datasets, backups, erasures, verification runs, findings, keys, audit logs, DLQ & API keys',
+        ],
+        chaosScenarios: [
+          { id: 'SC-01', name: 'Backup Rollback', detail: 'Older backup restoration into isolated RECOVERY_DB' },
+          { id: 'SC-02', name: 'Cache Stale Read', detail: 'Stale cache response after erasure' },
+          { id: 'SC-03', name: 'Cache Invalidation Drop', detail: 'Lost invalidation & cache eviction' },
+          { id: 'SC-04', name: 'Out-of-Order Event', detail: 'Delayed or reordered event delivery' },
+          { id: 'SC-05', name: 'Duplicate Retry', detail: 'Duplicate message delivery & idempotency' },
+          { id: 'SC-06', name: 'Partial Projection Failure', detail: 'Incomplete projection processing' },
+          { id: 'SC-07', name: 'Crypto Key Resurrection', detail: 'Recovery of shredded encryption keys' },
+        ],
+        challenges:
+          'Enforcing strict isolation so restoring an older APP_DB snapshot never corrupts CONTROL_DB tombstones, avoiding fragile two-phase commits across databases, and preventing cache pressure from evicting durable erasure jobs.',
+        solution:
+          'Separated APP_DB, CONTROL_DB, and RECOVERY_DB into distinct PostgreSQL 16 instances with scoped credentials and Docker network boundaries; split Redis into LRU cache and AOF noeviction queue instances; and reconciled cross-DB boundaries via state machines, transactional outbox polling, and durable inbox idempotency.',
+        results: [
+          'Implemented: M0–M6 milestones complete (verified at commit c4ce9f7 / GitHub Actions run 53139865620)',
+          'Tested — Unit Tests: 59/59 passed (Vitest & Testing Library)',
+          'Tested — Integration: M2 Regression 7/7, M3 Chaos 20/20, M4 Security 7/7, M4 Key Rotation 4/4',
+          'Tested — Browser E2E: Playwright 4/4 passed via Nginx',
+          'Tested — Security Hygiene: Secret scan 0 findings; Hosted CI jobs 2/2 passed (static-and-unit + integration-and-e2e)',
+        ],
+        plannedAndLimitations: [
+          'Planned: External KMS/HSM integration (currently local key material only)',
+          'Planned: External WORM-anchored audit checkpoints (MinIO versioning ≠ immutable WORM storage)',
+          'Planned: DEK rewrapping & expanded key lifecycle tooling',
+          'Planned: Expanded observability (e.g., OpenTelemetry tracing/metrics beyond current Pino structured logging)',
+          'Planned: Additional distributed failure scenarios',
+          'Scope limit: Synthetic data only; single-host Docker Compose setup — no production deployment or GDPR certification claimed',
+        ],
+      },
+    },
+    {
+      index: '06',
       id: 'parakh-ai',
+      filterGroup: 'ai-cv',
       title: 'PARAKH AI',
       subtitle: 'Financial Fraud Analysis',
       category: 'Hackathon Concept / WIP',
